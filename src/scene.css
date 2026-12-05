@@ -140,7 +140,7 @@
 
 /* the bridge strip at the foot of the page (bridge.js): drawn straight onto the page, edge to edge, the water
    meeting the bottom of the window; only the ink fades out at the sides and the foot */
-.span { --pad: clamp(1.25rem, 3.4vw, 3.25rem); position: relative; z-index: 1; margin-top: calc(36px - var(--pad)); }
+.span { --pad: clamp(1.25rem, 3.4vw, 3.25rem); position: relative; z-index: 1; margin-top: clamp(72px, 9vw, 144px); }
 .span-strip {
     position: relative;
     height: clamp(156px, 12vw, 192px);
