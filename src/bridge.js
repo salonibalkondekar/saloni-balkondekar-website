@@ -4,14 +4,14 @@
 (function () {
     const strip = document.querySelector('.span-strip');
     if (!strip) return;
-    const cv = strip.querySelector('canvas'), g = cv.getContext('2d'), hint = strip.querySelector('.span-hint');
+    const cv = strip.querySelector('canvas'), g = cv.getContext('2d'), hint = strip.querySelector('.span-hint'), read = strip.querySelector('.span-read');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // design units: the strip is drawn 190 tall and scaled to fit
     const H0 = 190, DECK = 100, DECKB = 107, WATER = 146, TOP = 30, SAG = 88, L = 560, SPEED = 70, FAST = 3.8;
-    const INK = 'rgba(236, 229, 212, 0.82)', FAINT = 'rgba(236, 229, 212, 0.36)', DIM = 'rgba(236, 229, 212, 0.3)';
+    const INK = 'rgba(236, 229, 212, 0.82)', FAINT = 'rgba(236, 229, 212, 0.36)';
     const RED = '#ec6a4c', YEL = '#f3b72f', PINK = '#fb8ca5';
     let k = 1, dpr = 1, Ww = 0, dist = 0, clock = 0, last = 0, raf = 0, seen = 0;
-    let m = 1, held = false, until = -1, touched = false, cur = 0;
+    let m = 1, shown = '60 km/h', held = false, until = -1, touched = false, cur = 0;
     const boats = [], halos = new Map();
 
     // pencil wobble: smooth noise keyed to a point's position, so each line keeps its shape as it scrolls
@@ -45,13 +45,10 @@
     const wave = (x, wy, w) => x - cur > Ww - 90 / k && wy > WATER + 12 && hash(x) > 0.2 ? 0 : line([0, 0.25, 0.5, 0.75, 1].map(u => [x - w / 2 + u * w, wy - 1.6 * Math.sin(Math.PI * u)]), FAINT);
     function layer(speed, f) { const off = cur = dist * speed; g.save(); g.translate(-off, 0); f(off, off + Ww); g.restore(); }
     function at(x, yy, f) { g.save(); g.translate(x, yy); f(); g.restore(); }
-    // drafting marks are ruled, not sketched
-    function rule(pts, dash = []) { g.setLineDash(dash); g.beginPath(); pts.forEach(p => g.lineTo(...p)); g.strokeStyle = DIM; g.stroke(); g.setLineDash([]); }
 
     function bridge(a, b) {
         for (let n = Math.floor(a / L) - 1; n * L < b + L; n++) {
             const x = n * L;
-            rule([[x, 6], [x, H0 - 6]], [12, 3, 2, 3]);
             box(x - 9, DECKB, 18, WATER + 3 - DECKB, INK);
             line([[x - 15, WATER + 3], [x - 11, WATER + 3]], FAINT); line([[x + 11, WATER + 3], [x + 15, WATER + 3]], FAINT);
             line([[x - 6, DECKB], [x - 4, TOP], [x + 4, TOP], [x + 6, DECKB]], RED, true);
@@ -63,12 +60,6 @@
             ring(x, TOP - 6, 2.4, n % 2 ? PINK : YEL, n % 2 ? PINK : YEL);
             const h = clock - (halos.get(n) ?? -9);
             if (h < 0.8) { g.globalAlpha = 1 - h / 0.8; ring(x, TOP - 6, 3 + h * 16, n % 2 ? PINK : YEL, false); g.globalAlpha = 1; }
-            // the span, dimensioned between tower centre lines
-            const m = x + L / 2;
-            rule([[x, 16], [m - 26, 16]]); rule([[m + 26, 16], [x + L, 16]]);
-            rule([[x - 3, 19], [x + 3, 13]]); rule([[x + L - 3, 19], [x + L + 3, 13]]);
-            g.fillStyle = DIM; g.font = '8.5px ui-monospace, SFMono-Regular, Menlo, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-            g.fillText('1280 m', m, 16.5);
         }
         line([[a - 10, DECK], [b + 10, DECK], [b + 10, DECKB], [a - 10, DECKB]], INK, true);
         const z = []; for (let x = Math.floor(a / 8) * 8 - 8; x < b + 16; x += 8) z.push([x, x % 16 ? DECKB : DECK]);
@@ -127,12 +118,8 @@
         });
         layer(1.25, (a, b) => { for (let i = Math.floor(a / 44) - 1; i * 44 < b + 44; i++) if (hash(i * 2.3 + 9) > 0.5) wave(i * 44 + hash(i * 4.9) * 24, WATER + 24 + hash(i * 6.1) * 14, 7 + hash(i * 3.7) * 8); });
         boats.forEach(o => at(o.x, o.y + Math.sin(clock * 1.7 + o.y) * 0.7, o.f));
-        const e = (m - 1) / (FAST - 1);
-        if (e > 0.02) {
-            g.globalAlpha = Math.min(1, e * 3); g.fillStyle = DIM; g.font = '8.5px ui-monospace, SFMono-Regular, Menlo, monospace'; g.textAlign = 'center';
-            g.fillText(Math.round(60 + 160 * e) + ' km/h', trainAt() + 61, 7);
-            g.globalAlpha = 1;
-        }
+        const v = Math.round(60 + 160 * (m - 1) / (FAST - 1)) + ' km/h';
+        if (v !== shown) read.textContent = '1280 m span · ' + (shown = v);
     }
     // the train's rear on screen: cruising it holds its place; expedited it noses up to 28 units ahead
     const trainAt = () => Math.max(40, Ww * 0.22) + 28 * Math.max(0, (m - 1) / (FAST - 1));

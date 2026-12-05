@@ -155,6 +155,8 @@
     mask-image: linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent), linear-gradient(#000 calc(100% - 20px), transparent);
     mask-composite: intersect;
 }
-/* the hint is a caption in the gap above, on the content column's left edge */
-.span-hint { position: absolute; bottom: 100%; left: calc(max(0px, (100% - 1500px - 2 * var(--pad)) / 2) + var(--pad)); margin-bottom: 6px; color: rgba(236, 229, 212, 0.4); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none; transition: opacity 0.8s ease; }
+/* one caption in the gap above, on the content column's left edge: the span and the train's speed, then the hint */
+.span-note { position: absolute; bottom: 100%; left: calc(max(0px, (100% - 1500px - 2 * var(--pad)) / 2) + var(--pad)); margin: 0 0 6px; color: rgba(236, 229, 212, 0.4); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; pointer-events: none; }
+.span-read { display: inline-block; min-width: 22ch; font-variant-numeric: tabular-nums; }
+.span-hint { margin-left: 2.5em; transition: opacity 0.8s ease; }
 .span-hint:empty, .span-hint.gone { opacity: 0; }
