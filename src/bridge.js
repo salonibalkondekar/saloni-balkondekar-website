@@ -8,11 +8,11 @@
     const cv = strip.querySelector('canvas'), g = cv.getContext('2d'), hint = strip.querySelector('.span-hint'), read = strip.querySelector('.span-read');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // design units: the strip is drawn 180 tall and scaled to fit
-    const H0 = 180, TOP = 18, DECK = 92, DECKB = 97, WATER = 134, SHIPY = 156, SAG = 70, L = 1150, HANG = 32;
+    const H0 = 180, TOP = 18, DECK = 92, DECKB = 97, WATER = 134, SHIPY = 156, SAG = 70, L = 1150, HANG = 96;
     const SPEED = 70, FAST = 3.8, SLOW = 0.22, GRAV = 520;
-    const INK = 'rgba(236, 229, 212, 0.82)', FAINT = 'rgba(236, 229, 212, 0.34)', QUIET = 'rgba(236, 229, 212, 0.16)';
+    const INK = 'rgba(236, 229, 212, 0.82)', FAINT = 'rgba(236, 229, 212, 0.34)', QUIET = 'rgba(236, 229, 212, 0.16)', HAIR = 'rgba(236, 229, 212, 0.08)';
     const RED = '#ec6a4c', YEL = '#f3b72f', PINK = '#fb8ca5', CARGO = [YEL, PINK, INK];
-    let k = 1, dpr = 1, Ww = 0, rear = 0, rear0 = 0, dist = 0, clock = 0, last = 0, raf = 0, seen = 0, cur = 0;
+    let k = 1, dpr = 1, Ww = 0, rear = 0, rear0 = 0, dist = 0, clock = 0, last = 0, raf = 0, seen = 0;
     let m = 1, shown = '', held = false, left = false, until = -1, slowUntil = -1, touched = false;
     let lastDrop = -9, horned = -9, delivered = 0, ship = null;
     const slots = [-9, -9, -9], falling = [], splashes = [], floats = [], halos = new Map();
@@ -44,10 +44,7 @@
     const arc = (cx, cy, r, a, b, col) => line(Array.from({ length: 6 }, (_, i) => [cx + r * Math.cos(a + (b - a) * i / 5), cy + r * Math.sin(a + (b - a) * i / 5)]), col);
     const along = (from, to, step, f) => { const p = []; for (let x = from; x < to + step; x += step) p.push([Math.min(x, to), f(Math.min(x, to))]); return p; };
     const cable = x => { const t = (((x % L) + L) % L) / L; return TOP + (SAG - TOP) * (1 - (2 * t - 1) ** 2); };
-    const hill = x => WATER - Math.max(0, 18 * Math.sin(x / 260) + 8 * Math.sin(x / 97 + 1.7) - 7);
-    // a ripple now and then; none in the bottom-right corner, under the ruler and sound buttons
-    const wave = (x, wy, w) => x - cur > Ww - 110 / k && wy > WATER + 10 ? 0 : line([0, 0.25, 0.5, 0.75, 1].map(u => [x - w / 2 + u * w, wy - 1.5 * Math.sin(Math.PI * u)]), QUIET);
-    function layer(speed, f) { const off = cur = dist * speed; g.save(); g.translate(-off, 0); f(off, off + Ww); g.restore(); }
+    function layer(speed, f) { const off = dist * speed; g.save(); g.translate(-off, 0); f(off, off + Ww); g.restore(); }
     function at(x, yy, f) { g.save(); g.translate(x, yy); f(); g.restore(); }
     const fade = (a, f) => { g.globalAlpha = Math.max(0, Math.min(1, a)); f(); g.globalAlpha = 1; };
 
@@ -58,13 +55,12 @@
             line([[x - 6, DECKB], [x - 4, TOP], [x + 4, TOP], [x + 6, DECKB]], RED, true);
             [TOP + 22, DECK - 18].forEach(h => line([[x - 5, h], [x + 5, h]], RED));
             line(along(x, x + L, 16, cable), RED);
-            for (let h = x + HANG; h < x + L - 16; h += HANG) line([[h, cable(h) + 1], [h, DECK]], QUIET);
+            for (let h = x + HANG; h < x + L - 16; h += HANG) line([[h, cable(h) + 1], [h, DECK]], HAIR);
             ring(x, TOP - 5, 2.2, c, c);
             const t = clock - (halos.get(n) ?? -9);
             if (t < 0.8) fade(1 - t / 0.8, () => ring(x, TOP - 5, 3 + t * 16, c, false));
         }
-        line([[a - 10, DECK], [b + 10, DECK], [b + 10, DECKB], [a - 10, DECKB]], INK, true);
-        for (let x = Math.ceil(a / HANG) * HANG; x < b; x += HANG) line([[x, DECK + 1], [x, DECKB - 1]], QUIET);
+        line(along(a - 10, b + 10, 12, () => DECK));
     }
     // a low intermodal train, origin at the rear coupler: three container flats behind a short locomotive
     const CAR = 30, NOSE = 121, WHEELS = [6, 24, 36, 54, 66, 84, 96, 104, 115];
@@ -111,10 +107,8 @@
         g.lineWidth = 1.1 / k;
         g.lineJoin = g.lineCap = 'round';
         g.font = '10px ui-monospace, Menlo, monospace';
-        layer(0.35, (a, b) => line(along(a - 10, b + 10, 8, hill), QUIET));
         layer(1, (a, b) => {
-            line(along(a - 10, b + 10, 12, () => WATER));
-            for (let i = Math.floor(a / 90) - 1; i * 90 < b + 90; i++) if (hash(i * 3.1 + 5) > 0.55) wave(i * 90 + hash(i * 7.7) * 40, WATER + 8 + hash(i * 1.3 + 2) * 30, 7 + hash(i * 5.1) * 7);
+            line(along(a - 10, b + 10, 12, () => WATER), FAINT);
             bridge(a, b);
         });
         const e = Math.max(0, (m - 1) / (FAST - 1));

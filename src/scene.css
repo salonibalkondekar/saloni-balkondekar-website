@@ -152,7 +152,7 @@
 }
 .span-strip canvas {
     display: block; width: 100%; height: 100%;
-    mask-image: linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent), linear-gradient(#000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(90deg, transparent 5%, #000 28%, #000 58%, transparent 86%), linear-gradient(#000 calc(100% - 20px), transparent);
     mask-composite: intersect;
 }
 /* one caption in the gap above, on the content column's left edge: the span and the train's speed, then the hint */
