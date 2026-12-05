@@ -1,18 +1,18 @@
-// The strip at the foot of the page: a pencil sketch of a suspension bridge over water, drawn on a
-// drawing sheet, scrolling past for ever. A small truck carries a parcel across the deck; space, a
-// click or a tap hops it over the cones and crates. A bump only knocks the obstacle over.
+// The strip at the foot of the page: a pencil sketch of a suspension bridge over water, drawn straight
+// onto the page, scrolling past for ever. A container train cruises across the deck; space, a click or a
+// tap expedites it for a moment, and holding space keeps it at express speed.
 (function () {
     const strip = document.querySelector('.span-strip');
     if (!strip) return;
     const cv = strip.querySelector('canvas'), g = cv.getContext('2d'), hint = strip.querySelector('.span-hint');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // design units: the strip is drawn 190 tall and scaled to fit
-    const H0 = 190, DECK = 100, DECKB = 107, WATER = 146, TOP = 30, SAG = 88, L = 560, SPEED = 100;
-    const BG = '#0f172a', INK = 'rgba(236, 229, 212, 0.82)', FAINT = 'rgba(236, 229, 212, 0.36)', DIM = 'rgba(236, 229, 212, 0.3)';
+    const H0 = 190, DECK = 100, DECKB = 107, WATER = 146, TOP = 30, SAG = 88, L = 560, SPEED = 70, FAST = 3.8;
+    const INK = 'rgba(236, 229, 212, 0.82)', FAINT = 'rgba(236, 229, 212, 0.36)', DIM = 'rgba(236, 229, 212, 0.3)';
     const RED = '#ec6a4c', YEL = '#f3b72f', PINK = '#fb8ca5';
     let k = 1, dpr = 1, Ww = 0, dist = 0, clock = 0, last = 0, raf = 0, seen = 0;
-    let y = 0, vy = 0, buffered = -1, landed = -1, touched = false, next = 0;
-    const obs = [], boats = [];
+    let m = 1, held = false, until = -1, touched = false, cur = 0;
+    const boats = [], halos = new Map();
 
     // pencil wobble: smooth noise keyed to a point's position, so each line keeps its shape as it scrolls
     const hash = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -31,7 +31,8 @@
     }
     function line(pts, col = INK, fill = false) {
         trace(pts, fill);
-        if (fill) { g.fillStyle = fill === true ? BG : fill; g.fill(); }
+        if (fill === true) { g.globalCompositeOperation = 'destination-out'; g.fill(); g.globalCompositeOperation = 'source-over'; }
+        else if (fill) { g.fillStyle = fill; g.fill(); }
         g.strokeStyle = col;
         g.stroke();
     }
@@ -40,8 +41,9 @@
     const along = (from, to, step, f) => { const p = []; for (let x = from; x < to + step; x += step) p.push([Math.min(x, to), f(Math.min(x, to))]); return p; };
     const cable = x => { const t = (((x % L) + L) % L) / L; return TOP + (SAG - TOP) * (1 - (2 * t - 1) ** 2); };
     const hill = x => WATER - Math.max(0, 26 * Math.sin(x / 230) + 12 * Math.sin(x / 89 + 1.7) + 5 * Math.sin(x / 37 + 0.3) - 6);
-    const wave = (x, wy, w) => line([0, 0.25, 0.5, 0.75, 1].map(u => [x - w / 2 + u * w, wy - 1.6 * Math.sin(Math.PI * u)]), FAINT);
-    function layer(speed, f) { const off = dist * speed; g.save(); g.translate(-off, 0); f(off, off + Ww); g.restore(); }
+    // ripples thin out in the bottom-right corner, under the ruler and sound buttons
+    const wave = (x, wy, w) => x - cur > Ww - 90 / k && wy > WATER + 12 && hash(x) > 0.2 ? 0 : line([0, 0.25, 0.5, 0.75, 1].map(u => [x - w / 2 + u * w, wy - 1.6 * Math.sin(Math.PI * u)]), FAINT);
+    function layer(speed, f) { const off = cur = dist * speed; g.save(); g.translate(-off, 0); f(off, off + Ww); g.restore(); }
     function at(x, yy, f) { g.save(); g.translate(x, yy); f(); g.restore(); }
     // drafting marks are ruled, not sketched
     function rule(pts, dash = []) { g.setLineDash(dash); g.beginPath(); pts.forEach(p => g.lineTo(...p)); g.strokeStyle = DIM; g.stroke(); g.setLineDash([]); }
@@ -59,6 +61,8 @@
             line(ends, RED);
             for (let h = x + 14; h < x + L - 8; h += 14) line([[h, cable(h) + 1], [h, DECK]], FAINT);
             ring(x, TOP - 6, 2.4, n % 2 ? PINK : YEL, n % 2 ? PINK : YEL);
+            const h = clock - (halos.get(n) ?? -9);
+            if (h < 0.8) { g.globalAlpha = 1 - h / 0.8; ring(x, TOP - 6, 3 + h * 16, n % 2 ? PINK : YEL, false); g.globalAlpha = 1; }
             // the span, dimensioned between tower centre lines
             const m = x + L / 2;
             rule([[x, 16], [m - 26, 16]]); rule([[m + 26, 16], [x + L, 16]]);
@@ -70,26 +74,20 @@
         const z = []; for (let x = Math.floor(a / 8) * 8 - 8; x < b + 16; x += 8) z.push([x, x % 16 ? DECKB : DECK]);
         line(z, FAINT);
     }
-    function cone(x) {
-        line([[x - 7, DECK], [x + 7, DECK]], RED);
-        line([[x - 5, DECK], [x - 1.3, DECK - 12], [x + 1.3, DECK - 12], [x + 5, DECK]], RED, true);
-        line([[x - 3.2, DECK - 6], [x + 3.2, DECK - 6]], RED);
-    }
-    function crate(x) {
-        box(x - 5.5, DECK - 11, 11, 11, INK);
-        line([[x - 5.5, DECK - 11], [x + 5.5, DECK]], FAINT); line([[x + 5.5, DECK - 11], [x - 5.5, DECK]], FAINT);
-    }
-    function truck() {
-        box(-1, -11, 27, 3, PINK);
-        line([[26, -8], [26, -23], [34, -23], [40, -15], [40, -8]], PINK, true);
-        line([[28.5, -20.5], [33.2, -20.5], [37, -15.5], [28.5, -15.5]], PINK, true);
-        box(3, -25, 18, 14, YEL);
-        line([[12, -25], [12, -11]], YEL);
-        const turn = dist / 4;
-        [8, 31].forEach(wx => {
-            ring(wx, -4, 4, INK);
-            line([[wx - 2.2 * Math.cos(turn), -4 - 2.2 * Math.sin(turn)], [wx + 2.2 * Math.cos(turn), -4 + 2.2 * Math.sin(turn)]], FAINT);
+    // a low intermodal train, origin at the rear coupler: three container flats behind a short locomotive
+    function train() {
+        [YEL, PINK, INK].forEach((c, i) => {
+            const x = i * 30;
+            box(x + 1, -6, 28, 2, INK);
+            box(x + 2.5, -14.5, 25, 8.5, c);
+            [9, 14, 19].forEach(r => line([[x + 2.5 + r, -13], [x + 2.5 + r, -7.5]], FAINT));
+            [6, 24].forEach(w => ring(x + w, -2, 1.9, INK));
+            line([[x + 29, -5], [x + 31, -5]], INK);
         });
+        line([[91, -4], [91, -13], [110, -13], [119, -8.5], [121, -4]], INK, true);
+        line([[110, -12], [113, -12], [116.5, -8.5], [110, -8.5]], FAINT);
+        line([[92, -8], [108, -8]], YEL);
+        [96, 104, 115].forEach(w => ring(w, -2, 1.9, INK));
     }
     const sail = () => {
         line([[-13, -3], [13, -3], [9, 2], [-9, 2]], INK, true);
@@ -116,49 +114,44 @@
             line(along(a - 10, b + 10, 12, () => WATER));
             for (let i = Math.floor(a / 38) - 1; i * 38 < b + 38; i++) if (hash(i * 3.1 + 5) > 0.45) wave(i * 38 + hash(i * 7.7) * 20, WATER + 8 + hash(i * 1.3 + 2) * 12, 6 + hash(i * 5.1) * 7);
             bridge(a, b);
-            obs.forEach(o => {
-                const tip = o.hit < 0 ? 0 : Math.min(1, (clock - o.hit) / 0.3);
-                g.globalAlpha = o.hit < 0 ? 1 : Math.max(0, 1 - (clock - o.hit - 0.5) / 0.6);
-                at(o.x + 6, DECK, () => { g.rotate(tip * Math.PI / 2); g.translate(-o.x - 6, -DECK); (o.cone ? cone : crate)(o.x); });
+            const tx = a + trainAt(), e = Math.max(0, Math.min(1, (m - 1) / (FAST - 1)));
+            if (e > 0.02) {     // slipstream off the last container
+                g.globalAlpha = e;
+                for (let i = 0; i < 4; i++) {
+                    const d = (clock * 260 + i * 37) % 70, yy = DECK - 13 + i * 3.2;
+                    line([[tx - 4 - d, yy], [tx - 14 - d - 6 * hash(i), yy]], FAINT);
+                }
                 g.globalAlpha = 1;
-            });
-            const tx = a + truckAt();
-            if (clock - landed < 0.35) for (let i = 0; i < 3; i++) line([[landed * SPEED + truckAt() - 3 - i * 5 - (clock - landed) * 30, DECK - 1 - i * 1.5], [landed * SPEED + truckAt() - 6 - i * 5 - (clock - landed) * 30, DECK - 1 - i * 1.5]], FAINT);
-            at(tx, DECK + y, truck);
+            }
+            at(tx, DECK, train);
         });
         layer(1.25, (a, b) => { for (let i = Math.floor(a / 44) - 1; i * 44 < b + 44; i++) if (hash(i * 2.3 + 9) > 0.5) wave(i * 44 + hash(i * 4.9) * 24, WATER + 24 + hash(i * 6.1) * 14, 7 + hash(i * 3.7) * 8); });
         boats.forEach(o => at(o.x, o.y + Math.sin(clock * 1.7 + o.y) * 0.7, o.f));
-    }
-    const truckAt = () => Math.max(56, Ww * 0.24);
-
-    function spawn() {
-        while (next < dist + Ww + 60) {
-            let x = next;
-            if (Math.abs(((x % L) + L) % L - L / 2) > L / 2 - 24) x += 40;      // not at a tower
-            obs.push({ x, cone: Math.random() < 0.55, hit: -1 });
-            if (Math.random() < 0.15) obs.push({ x: x + 20, cone: true, hit: -1 });
-            next = x + 300 + Math.random() * 420;
+        const e = (m - 1) / (FAST - 1);
+        if (e > 0.02) {
+            g.globalAlpha = Math.min(1, e * 3); g.fillStyle = DIM; g.font = '8.5px ui-monospace, SFMono-Regular, Menlo, monospace'; g.textAlign = 'center';
+            g.fillText(Math.round(60 + 160 * e) + ' km/h', trainAt() + 61, 7);
+            g.globalAlpha = 1;
         }
-        while (obs.length && obs[0].x < dist - 40) obs.shift();
     }
+    // the train's rear on screen: cruising it holds its place; expedited it noses up to 28 units ahead
+    const trainAt = () => Math.max(40, Ww * 0.22) + 28 * Math.max(0, (m - 1) / (FAST - 1));
+
     function step(dt) {
         clock += dt;
-        dist += SPEED * dt;
-        spawn();
-        const tx = dist + truckAt();
-        if (!touched && !y) for (const o of obs) if (o.hit < 0 && o.x - tx - 19 > 0 && o.x - tx - 19 <= 32) jump();
-        if (buffered >= 0 && clock - buffered < 0.15 && !y && !vy) { buffered = -1; jump(); }
-        if (y < 0 || vy < 0) {
-            vy += 950 * dt; y += vy * dt;
-            if (y >= 0) { y = 0; vy = 0; landed = clock; }
-        }
-        for (const o of obs) if (o.hit < 0 && o.x + 3.5 > tx + 4 && o.x - 3.5 < tx + 34 && -y < (o.cone ? 11 : 10)) { o.hit = clock; if (!y) vy = -70; }
-        boats.forEach(o => { o.x += (o.v - SPEED * 1.25) * dt; if (o.x < -50) o.x = Ww + 50 + Math.random() * Ww * 0.6; });
+        const want = held || clock < until ? FAST : 1;
+        m += (want - m) * (1 - Math.exp(-dt / (want > m ? 0.07 : 0.15)));     // crisp kick, exponential coast
+        if (Math.abs(m - want) < 0.003) m = want;
+        dist += SPEED * m * dt;
+        const nose = (dist + trainAt() + 121) / L, n = Math.round(nose);
+        if (m > 2.5 && Math.abs(nose - n) * L < 8 && !halos.has(n)) halos.set(n, clock);
+        for (const [h, t] of halos) if (clock - t > 2) halos.delete(h);
+        boats.forEach(o => { o.x += (o.v - SPEED * m * 1.25) * dt; if (o.x < -50) o.x = Ww + 50 + Math.random() * Ww * 0.6; });
     }
-    function jump() { if (!y && !vy) vy = -300; else buffered = clock; }
-    function press() {
+    function press(hold) {
         if (!touched) { touched = true; hint.classList.add('gone'); }
-        jump();
+        until = clock + 1.2;
+        if (hold) held = true;
     }
 
     function tick(now) {
@@ -177,12 +170,10 @@
         dpr = Math.min(2, devicePixelRatio || 1);
         k = h / H0;
         cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-        if (!Ww) {      // first fit: one obstacle already on screen, boats in the water
-            next = (w / k) * 0.62;
+        if (!Ww) {      // first fit: boats in the water
             boats.push({ x: (w / k) * 0.5, y: WATER + 18, v: 22, f: sail }, { x: (w / k) * 0.86, y: WATER + 34, v: -12, f: ship });
         }
         Ww = w / k;
-        spawn();
         draw();
     }
     new ResizeObserver(fit).observe(strip);
@@ -190,16 +181,18 @@
     document.addEventListener('visibilitychange', run);
     if (still) return;
 
-    hint.textContent = matchMedia('(hover: none)').matches ? 'tap to jump' : 'space to jump';
+    hint.textContent = matchMedia('(hover: none)').matches ? 'tap to expedite' : 'hold space to expedite';
     strip.addEventListener('pointerdown', e => {
         e.stopPropagation();        // not the start of a selection box (tools.js)
-        if (e.button === 0) press();
+        if (e.button === 0) press(false);
     });
     addEventListener('keydown', e => {
         if (e.code !== 'Space' || seen < 0.5 || e.ctrlKey || e.metaKey || e.altKey) return;
         const f = document.activeElement;
         if (f && f !== document.body && f.closest('input, textarea, select, button, a, [contenteditable], [tabindex]')) return;
         e.preventDefault();
-        if (!e.repeat) press();
+        if (!e.repeat) press(true);
     });
+    addEventListener('keyup', e => { if (e.code === 'Space') held = false; });      // a quick tap still gets its full burst
+    addEventListener('blur', () => { held = false; });
 })();
