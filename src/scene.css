@@ -85,7 +85,7 @@
 @keyframes smoke { from { transform: scale(0.35); opacity: 0; } 12% { opacity: 0.9; } to { transform: translate(30px, -46px) scale(1.5); opacity: 0; } }
 
 /* sound toggle: sits in the page margin under the painting, clear of it and of the text */
-.sound-toggle {
+.sound-toggle, .measure-toggle {
     position: fixed;
     right: 14px;
     bottom: 4px;
@@ -102,13 +102,19 @@
     cursor: pointer;
     transition: var(--transition-smooth);
 }
-.sound-toggle:hover { color: #fff; border-color: rgba(168, 85, 247, 0.5); }
-.sound-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sound-toggle:hover, .measure-toggle:hover { color: #fff; border-color: rgba(168, 85, 247, 0.5); }
+.sound-toggle svg, .measure-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sound-toggle[aria-pressed="false"] .on, .sound-toggle[aria-pressed="true"] .off { display: none; }
 /* stacked layout: the painting fills the top, so the toggle goes to the end of the page */
 @media (max-width: 999px) {
     .sound-toggle { position: static; margin: 0 20px 20px auto; }
+    .measure-toggle { position: static; margin: 0 54px -26px auto; }
 }
+
+/* measure (measure.js): the ruler button sits left of the sound toggle; the overlay never takes the pointer */
+.measure-toggle { right: 46px; }
+.measure-toggle[aria-pressed="true"] { color: #60a5fa; border-color: rgba(96, 165, 250, 0.55); }
+.measure { position: fixed; inset: 0; z-index: 39; width: 100%; height: 100%; pointer-events: none; }
 
 /* petal burst */
 .petal-bit {
@@ -133,11 +139,21 @@
 .smear { pointer-events: none; }
 .smear canvas { display: block; }
 
-/* the road strip at the foot of the page (road.js): full width, under both columns */
-.road { --pad: clamp(1.25rem, 3.4vw, 3.25rem); position: relative; z-index: 1; max-width: calc(1500px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad) var(--pad); }
-.road-strip { position: relative; height: clamp(150px, 13vw, 190px); border-radius: 10px; overflow: hidden; background: #d6eaf7; box-shadow: 0 0 0 1px var(--hairline); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-.road-strip canvas { display: block; width: 100%; height: 100%; }
-.road-hint, .road-count { position: absolute; top: 10px; padding: 2px 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.72); color: #f4f6fb; font: 12px/1.5 var(--sans); letter-spacing: 0.01em; pointer-events: none; transition: opacity 0.6s ease; }
-.road-hint { left: 10px; }
-.road-hint.gone, .road-count:not(.on) { opacity: 0; }
-.road-count { right: 10px; font-variant-numeric: tabular-nums; }
+/* the bridge strip at the foot of the page (bridge.js): a sketch on a drawing sheet, full width, under both columns */
+.span { --pad: clamp(1.25rem, 3.4vw, 3.25rem); position: relative; z-index: 1; max-width: calc(1500px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad) var(--pad); }
+.span-strip {
+    position: relative;
+    height: clamp(170px, 13vw, 210px);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px) 0 0 / 24px 24px;
+    box-shadow: 0 0 0 1px var(--hairline);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.span-strip canvas { display: block; width: 100%; height: 100%; }
+.span-hint { position: absolute; left: 12px; top: 26px; padding: 1px 7px; border-radius: 3px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(236, 229, 212, 0.22); color: rgba(236, 229, 212, 0.78); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none; transition: opacity 0.8s ease; }
+.span-hint:empty, .span-hint.gone { opacity: 0; }
