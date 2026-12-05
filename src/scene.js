@@ -131,7 +131,12 @@
     }
     paintGrain();
     // a new size needs the grain painted again at that size; until then the canvas just stretches
-    new ResizeObserver(() => { clearTimeout(grainTimer); grainTimer = setTimeout(paintGrain, 200); }).observe(el);
+    new ResizeObserver(() => {
+        settle();
+        clearTimeout(grainTimer);
+        if (!grainCanvas.isConnected) paintGrain();
+        else grainTimer = setTimeout(paintGrain, 200);
+    }).observe(el);
     const NS = 'http://www.w3.org/2000/svg';
     const add = (parent, html, before = null, attrs = {}) => {
         const g = document.createElementNS(NS, 'g');
@@ -254,7 +259,7 @@
             path(`M${px} ${py - 4}C${f(px + pr * 0.2)} ${f(py - L * 0.4)} ${f(px + pr * 0.16)} ${f(py - L * 0.9)} ${px} ${f(py - L)}C${f(px + pr * 0.34)} ${f(py - L * 0.92)} ${f(px + pr * wr)} ${f(py - L * 0.4)} ${px} ${py - 4}Z`, 'rgba(0,0,0,.13)') + '</g>';
     }
     add(fore.children[2], line(`M${px} ${py}Q${px - 12} ${py + 120} ${px - 38} 1500`, C.cream, 3.6, ' stroke-linecap="round"') +
-        `<g class="react" data-act="pinwheel" style="transform-origin:${px}px ${py}px"><g class="spin" style="transform-origin:${px}px ${py}px">${vanes}${fleck(26, px - 26, py - 26, px + 26, py + 26)}</g>` +
+        `<g class="react" data-act="pinwheel" style="transform-origin:${px}px ${py}px"><title>Click to unfold the painting</title><g class="spin" style="transform-origin:${px}px ${py}px">${vanes}${fleck(26, px - 26, py - 26, px + 26, py + 26)}</g>` +
         dot(px, py, 6.5, C.cream) + dot(px, py, 2.6, C.orange) + '</g>', fore.children[2].querySelector(':scope > .home-painting-leaf'), { class: 'home-painting-sway home-painting-leaf' });
 
     // ---- air freight, in front of the clouds ----------------------------------
@@ -338,7 +343,12 @@
         nodes.map(([x, y]) => dot(x, y, 4.6, '#ffe7a6')).join(''), texture, { class: 'lights', fill: '#ffd97a', 'pointer-events': 'none', 'data-depth': 5 });
 
     // the flowers answer a click; the far and near layers drift a little with the pointer
-    fore.querySelectorAll('.home-painting-flower').forEach(n => { n.dataset.act = 'flower'; });
+    fore.querySelectorAll('.home-painting-flower').forEach(n => {
+        n.dataset.act = 'flower';
+        const t = document.createElementNS(NS, 'title');
+        t.textContent = 'Click to unfold the painting';
+        n.prepend(t);
+    });
     [[city, 5], [fore, 10]].forEach(([n, depth]) => { n.setAttribute('overflow', 'visible'); n.dataset.depth = depth; });
     // the train is SMIL, which the reduced-motion stylesheet cannot reach
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.pauseAnimations();

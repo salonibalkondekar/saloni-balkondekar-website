@@ -1,0 +1,147 @@
+/* View visibility */
+html[data-view="classic"] #view-minimal { display: none; }
+html[data-view="minimal"] #view-classic { display: none; }
+
+/* Hold outgoing view fixed at its scroll offset briefly during transition so it dissolves under the wave */
+html[data-transition="to-minimal"] #view-classic {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    transform: translateY(var(--classic-y, 0px));
+    pointer-events: none;
+    z-index: 88;
+}
+html[data-transition="to-minimal"] #view-classic #scene {
+    opacity: 0;
+}
+
+html[data-transition="to-classic"] #view-minimal {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    transform: translateY(var(--minimal-y, 0px));
+    pointer-events: none;
+    z-index: 88;
+}
+
+/* Landing / departing elements hidden cleanly while their flying shards are airborne */
+#view-minimal .landing-hidden { visibility: hidden !important; }
+
+/* Gentle reveal when entering Minimal after the painting unfolds */
+#view-minimal.minimal-entering .top,
+#view-minimal.minimal-entering .intro,
+#view-minimal.minimal-entering .head,
+#view-minimal.minimal-entering .sub,
+#view-minimal.minimal-entering .project-title,
+#view-minimal.minimal-entering .caption,
+#view-minimal.minimal-entering .posters,
+#view-minimal.minimal-entering footer,
+#view-minimal.minimal-entering .view-pill--minimal {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+#view-minimal.minimal-entering .card.cover {
+    opacity: 0;
+    transform: translate(0%, 0%) rotate(-1deg) scale(0.94);
+}
+
+#view-minimal.minimal-revealed .top,
+#view-minimal.minimal-revealed .intro,
+#view-minimal.minimal-revealed .head,
+#view-minimal.minimal-revealed .sub,
+#view-minimal.minimal-revealed .project-title,
+#view-minimal.minimal-revealed .caption,
+#view-minimal.minimal-revealed .posters,
+#view-minimal.minimal-revealed footer,
+#view-minimal.minimal-revealed .view-pill--minimal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#view-minimal.minimal-revealed .card.cover {
+    opacity: 1;
+    transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, transform 0.52s cubic-bezier(0.18, 0.8, 0.25, 1.2) 0.14s;
+}
+
+/* Fullscreen GPU shatter stage */
+#shatter-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.shatter-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 87;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.shatter-wave {
+    position: fixed;
+    z-index: 89;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.shatter-frame {
+    position: fixed;
+    z-index: 92;
+    overflow: hidden;
+    border-radius: 12px;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.shatter-frame-paper {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(244, 243, 239, 0.94), rgba(235, 230, 219, 0.86));
+    opacity: 0;
+}
+
+.shatter-cracks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.shatter-cracks path {
+    fill: none;
+    stroke: rgba(251, 247, 238, 0.88);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.shatter-shard {
+    position: fixed;
+    z-index: 95;
+    border-radius: 12px;
+    pointer-events: none;
+    transform-origin: center center;
+    backface-visibility: hidden;
+    will-change: transform, box-shadow, opacity, filter;
+}
+
+.shatter-shard-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    will-change: clip-path;
+}

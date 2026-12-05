@@ -193,7 +193,8 @@
         if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
     }
     function fit() {
-        const w = strip.clientWidth, h = strip.clientHeight, col = document.querySelector('.left-section');
+        const w = strip.clientWidth, h = strip.clientHeight, col = document.querySelector('#view-classic .left-section');
+        if (!w || !h) return;
         dpr = Math.min(2, devicePixelRatio || 1);
         k = h / H0;
         cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -228,6 +229,7 @@
     addEventListener('pointerup', () => { down = null; });
     const KEYS = ['Space', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'];
     addEventListener('keydown', e => {
+        if (document.documentElement.dataset.view !== 'classic') return;
         if (!KEYS.includes(e.code) || seen < 0.5 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
         const f = document.activeElement;
         if (f && f !== document.body && f.closest('input, textarea, select, button, a, [contenteditable], [tabindex]')) return;

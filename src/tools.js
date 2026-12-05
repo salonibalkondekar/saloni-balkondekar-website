@@ -23,8 +23,10 @@
         if (!el.style.cursor) el.style.cursor = `-webkit-image-set(${url} ${DPR}x) ${tail}`;
         if (!el.style.cursor && DPR === 1) el.style.cursor = `${url} ${tail}`;      // else the stylesheet's cursor stays
     }
+    const classicRoot = document.getElementById('view-classic');
+    const isClassic = () => document.documentElement.dataset.view === 'classic';
     // crosshair: hairlines that meet at the exact pixel under the hotspot, and a pickbox around it
-    cursor(document.body, 31, 15, 'crosshair', g => {
+    if (classicRoot) cursor(classicRoot, 31, 15, 'crosshair', g => {
         const cross = (grow, colour) => {
             g.fillStyle = colour;
             g.fillRect(15 - grow, 0, 1 + 2 * grow, 31);
@@ -62,14 +64,14 @@
     const isMouse = e => e.pointerType === 'mouse' && e.button === 0;
 
     // ---- selection box ---------------------------------------------------------------------
-    const PICKABLE = '.left-section h1, .left-section h2, .left-section p, .left-section li, .left-section .button-link';
+    const PICKABLE = '#view-classic .left-section h1, #view-classic .left-section h2, #view-classic .left-section p, #view-classic .left-section li, #view-classic .left-section .button-link';
     const layer = document.createElement('div');        // holds the grips, in page coordinates
     layer.className = 'cad-layer';
     const box = document.createElement('div');
     box.className = 'cad-box';
     const note = document.createElement('div');
     note.className = 'cad-note';
-    document.body.append(layer, box, note);
+    (classicRoot || document.body).append(layer, box, note);
     let picked = new Set(), from = null, held = null, dragging = false;
 
     function show() {
@@ -84,13 +86,13 @@
     function clear() { picked = new Set(); show(); }
 
     addEventListener('pointerdown', e => {
-        if (!isMouse(e) || !e.target.closest || e.target.closest('a, button, .scene')) return;
+        if (!isClassic() || !isMouse(e) || !e.target.closest || e.target.closest('a, button, .scene')) return;
         from = { x: e.clientX, y: e.clientY };
         dragging = false;
         held = e.shiftKey ? new Set(picked) : new Set();        // shift adds to what is already selected
     });
     addEventListener('pointermove', e => {
-        if (!from) return;
+        if (!from || !isClassic()) return;
         const x = e.clientX, y = e.clientY;
         if (!dragging && Math.hypot(x - from.x, y - from.y) < 4) return;
         if (!dragging) {
@@ -124,8 +126,17 @@
         box.className = 'cad-box';
         document.body.classList.remove('cad-drag');
     });
-    addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+    addEventListener('keydown', e => { if (isClassic() && e.key === 'Escape') clear(); });
     addEventListener('resize', clear);
+    addEventListener('view:change', () => {
+        clear();
+        from = null;
+        dragging = false;
+        box.className = 'cad-box';
+        document.body.classList.remove('cad-drag');
+        stroke = null;
+        clearTimeout(rest);
+    });
 
     // ---- the smudge brush -------------------------------------------------------------------
     if (!scene) return;
@@ -297,7 +308,7 @@
 
     scene.addEventListener('pointerdown', e => {
         const root = scene.querySelector('svg');
-        if (!isMouse(e) || !root || stroke) return;
+        if (!isClassic() || !isMouse(e) || !root || stroke) return;
         e.preventDefault();
         clearTimeout(rest);     // still painting: what is on the canvas stays
         const [x, y] = at(root, e);

@@ -40,7 +40,8 @@
             src.start(ctx.currentTime + after);
         });
     }
-    window.playSound = play;        // for the bridge strip (bridge.js)
+    window.playSound = play;        // for the bridge strip (bridge.js) and view transitions (view.js)
+    window.burstPetals = burst;
     // start loading as the finger goes down, so the sample is ready by the click
     addEventListener('pointerdown', warm, { capture: true, passive: true });
 
@@ -77,9 +78,11 @@
         toggle.setAttribute('aria-pressed', on);
         play('click');
     });
-    document.body.appendChild(toggle);
+    const tools = document.getElementById('scene-tools');
+    (tools || document.body).appendChild(toggle);
 
     document.addEventListener('pointerdown', e => {
+        if (document.documentElement.dataset.view !== 'classic') return;
         if (e.target.closest && e.target.closest('.button-link, .row')) play('click', { vol: 0.8 });
     });
 
@@ -120,18 +123,29 @@
         plane(el) { play('plane'); react(el, 'wobble', 900); },
         // the chimneys answer with a puff only
         works(el) { react(el, 'huff', 1800); },
-        flower(el, e) { pop(); burst(e.clientX, e.clientY, 8); react(el, 'pulse', 500); },
-        pinwheel(el, e) { pop(1.1); burst(e.clientX, e.clientY, 10); react(el, 'spin-once', 900); }
+        flower(el, e) {
+            pop();
+            burst(e.clientX, e.clientY, 12);
+            react(el, 'pulse', 500);
+            if (window.switchView) setTimeout(() => window.switchView('minimal', { x: e.clientX, y: e.clientY, fromPainting: true }), 180);
+        },
+        pinwheel(el, e) {
+            pop(1.1);
+            burst(e.clientX, e.clientY, 14);
+            react(el, 'spin-once', 900);
+            if (window.switchView) setTimeout(() => window.switchView('minimal', { x: e.clientX, y: e.clientY, fromPainting: true }), 160);
+        }
     };
 
     document.addEventListener('click', e => {
+        if (document.documentElement.dataset.view !== 'classic') return;
         const t = e.target;
         if (!t.closest) return;
-        if (t.closest('.button-link')) return burst(e.clientX, e.clientY, 8);
+        if (t.closest('#view-classic .button-link')) return burst(e.clientX, e.clientY, 8);
         // containers riding on the ship or the train belong to the vehicle
-        const el = t.closest('[data-act]');
+        const el = t.closest('#scene [data-act]');
         if (el) return ACTS[el.dataset.act](el, e);
-        if (t.classList.contains('crate')) pop(0.85 + repaint(t) * 0.06);
+        if (t.classList.contains('crate') && t.closest('#scene')) pop(0.85 + repaint(t) * 0.06);
     });
 
     // parallax, once the painting has loaded: nearer layers move further with the pointer
@@ -139,14 +153,17 @@
         const layers = [...scene.querySelectorAll('[data-depth]')];
         let tx = 0, ty = 0, cx = 0, cy = 0;
         addEventListener('pointermove', e => {
+            if (document.documentElement.dataset.view !== 'classic') return;
             const box = scene.getBoundingClientRect();
             tx = Math.max(-1, Math.min(1, (e.clientX - box.left - box.width / 2) / innerWidth * 1.6));
             ty = Math.max(-1, Math.min(1, (e.clientY - box.top - box.height / 2) / innerHeight * 1.6));
         });
         (function frame() {
-            cx += (tx - cx) * 0.06;
-            cy += (ty - cy) * 0.06;
-            layers.forEach(l => { l.style.transform = `translate(${(-cx * l.dataset.depth * 0.55).toFixed(2)}px,${(-cy * l.dataset.depth * 0.2).toFixed(2)}px)`; });
+            if (document.documentElement.dataset.view === 'classic') {
+                cx += (tx - cx) * 0.06;
+                cy += (ty - cy) * 0.06;
+                layers.forEach(l => { l.style.transform = `translate(${(-cx * l.dataset.depth * 0.55).toFixed(2)}px,${(-cy * l.dataset.depth * 0.2).toFixed(2)}px)`; });
+            }
             requestAnimationFrame(frame);
         })();
     });

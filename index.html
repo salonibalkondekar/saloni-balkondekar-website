@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>try{localStorage.getItem('view')==='classic'&&location.replace('classic/'+location.hash)}catch(e){}</script>
+    <script>
+        document.documentElement.dataset.view =
+            new URLSearchParams(location.search).get('view') === 'minimal' ? 'minimal' : 'classic';
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saloni Balkondekar | AI x Supply Chain</title>
     <meta name="description" content="Saloni Balkondekar is a mechanical engineer working in supply chain planning on SAP IBP. She builds AI agents and optimisation tools for planners.">
@@ -17,139 +20,248 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Saloni Balkondekar, AI x Supply Chain, beside a painting of a container port, a town and a freight train">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#f4f3ef">
+    <meta name="theme-color" content="#0f172a">
     <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
     <link rel="icon" href="favicon.png?v=5" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5" sizes="180x180">
-        <link rel="preload" href="src/fonts/la-belle-aurore.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="src/styles.css?v=4">
+    <link rel="preload" href="src/fonts/la-belle-aurore.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="src/classic.css?v=1">
+    <link rel="stylesheet" href="src/minimal.css?v=5">
+    <link rel="stylesheet" href="src/transition.css?v=1">
 </head>
 <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-        <a class="wordmark" href="./" aria-label="Saloni Balkondekar, home">Saloni Balkondekar</a>
-        <nav aria-label="Sections">
-            <a href="#projects" style="--ac: var(--blue)"><span class="n">Projects</span><span class="h" aria-hidden="true">projects</span></a>
-            <a href="#writing" style="--ac: var(--magenta)"><span class="n">Writing</span><span class="h" aria-hidden="true">writing</span></a>
-            <a href="#contact" style="--ac: var(--green)"><span class="n">Contact</span><span class="h" aria-hidden="true">contact</span></a>
-        </nav>
-    </header>
+    <div id="view-classic">
+        <div class="container">
+            <main class="left-section">
+                <header>
+                    <h1 class="main-title" aria-label="Saloni Balkondekar"><span class="mark"><span class="sr-only">S</span><svg viewBox="13 8 38 48" aria-hidden="true"><path class="mark-route" pathLength="1" d="M44 19.500C41 11.500 19.500 12 19.500 23.500C19.500 34 44.500 30 44.500 41C44.500 52 23 52.500 20 44.500"/><circle class="mark-node" cx="44" cy="19.500" r="5.300" fill="#f3b72f"/><circle class="mark-node" cx="20" cy="44.500" r="5.300" fill="#fb8ca5"/><circle class="mark-parcel" r="3.400"/></svg></span>aloni Balkondekar</h1>
+                    <p class="subtitle">AI x Supply Chain</p>
+                </header>
 
-    <main id="main">
-        <section class="intro">
-            <h1 class="sr-only">Saloni Balkondekar, AI x Supply Chain</h1>
-            <div class="bio">
-                <p class="opening"><span class="dropcap"><span class="sr-only">S</span><svg viewBox="6 4 52 58" aria-hidden="true"><path class="dc-wash" d="M44 19.5C41 11.5 19.5 12 19.5 23.5C19.5 34 44.5 30 44.5 41C44.5 52 23 52.5 20 44.5"/><path class="dc-route" d="M44 19.5C41 11.5 19.5 12 19.5 23.5C19.5 34 44.5 30 44.5 41C44.5 52 23 52.5 20 44.5"/><path class="dc-leaf" d="M51 9q-6 1-6.5 7q6-.8 6.5-7z"/><path class="dc-leaf dark" d="M53.5 17q-5-1.5-7.5 2.5q4.6 1.8 7.5-2.5z"/><path class="dc-stem" d="M47.5 14.5l-2.5 3"/><g class="dc-bloom"><circle cx="11" cy="51" r="2.6"/><circle cx="14.6" cy="53.8" r="2.6"/><circle cx="13.4" cy="58" r="2.6"/><circle cx="8.8" cy="58" r="2.6"/><circle cx="7.6" cy="53.8" r="2.6"/><circle class="eye" cx="11" cy="55" r="1.8"/></g><circle class="dc-node a" cx="44" cy="19.5" r="5.3"/><circle class="dc-node b" cx="20" cy="44.5" r="5.3"/><circle class="dc-parcel" cx="44" cy="19.5" r="3.2"/></svg></span><span class="accent">upply chain planning on SAP&nbsp;IBP</span> is where I work. I&rsquo;m a mechanical engineer, and I build <mark>AI agents and optimisation tools</mark> for planners.</p>
-                <p>I came to this through building: a tool that turns text into CAD models, a solver that takes optimisation problems in plain English, and internships at two AI startups.</p>
-                <p>I write about where these tools help and where they break. Latest: <a class="wave" href="https://medium.com/@saloni.balkondekar/browser-agent-vs-sap-1080312f7a04" target="_blank" rel="noopener">Browser Agent vs SAP</a>.</p>
-            </div>
-            <div class="side">
-                <p class="kicker">AI x Supply Chain</p>
-                <ul class="tools" aria-label="What I work with">
-                    <li style="--ac: var(--blue)">SAP IBP</li>
-                    <li style="--ac: var(--green)">Linear programming</li>
-                    <li style="--ac: var(--magenta)">LLM agents</li>
-                    <li style="--ac: var(--orange)">CAD</li>
-                    <li style="--ac: var(--blue)">Computer vision</li>
-                </ul>
-                <p class="studied">Mechanical engineering, SGGSIE&amp;T Nanded</p>
-                <p class="links">
-                <a href="https://www.linkedin.com/in/salonibalkondekar" target="_blank" rel="noopener">LinkedIn <span class="ne" aria-hidden="true">&nearr;</span></a>
-                <a href="https://github.com/salonibalkondekar" target="_blank" rel="noopener">GitHub <span class="ne" aria-hidden="true">&nearr;</span></a>
-                <a href="https://medium.com/@saloni.balkondekar" target="_blank" rel="noopener">Medium <span class="ne" aria-hidden="true">&nearr;</span></a>
-                <a href="mailto:saloni.balkondekar@gmail.com">Email <span class="ne" aria-hidden="true">&nearr;</span></a>
-                </p>
-            </div>
-        </section>
+                <section class="bio-section" aria-label="Bio">
+                    <p>I&rsquo;m a mechanical engineer working in supply chain planning on <strong>SAP IBP</strong>. I build <strong>AI agents and optimisation tools</strong> for planners, and I write about where they help and where they break.</p>
+                    <p>I came to this through building: a tool that turns text into CAD models, a solver that takes optimisation problems in plain English, and internships at two AI startups. I studied mechanical engineering at SGGSIE&amp;T, Nanded.</p>
+                </section>
 
-        <section id="projects" aria-labelledby="projects-head">
-            <h2 id="projects-head" class="head"><a href="https://github.com/salonibalkondekar" target="_blank" rel="noopener">Projects <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></h2>
-            <ul class="projects">
-            <li class="project">
-                <a href="https://github.com/salonibalkondekar/lp-lab" target="_blank" rel="noopener">
-                    <span class="stack" aria-hidden="true">
-                        <img class="card" src="src/cards/ship.webp" alt="" width="400" height="500" loading="lazy">
-                        <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><text x="22" y="40" class="mono">max 3x + 2y</text><path class="soft" d="M30 160V112L66 82L112 112L128 160Z"/><path d="M30 46V160H140M30 112L94 58M42 160L124 92M66 82L142 132"/><circle cx="112" cy="112" r="4" class="dot"/><text x="22" y="182" class="mono">s.t. 4 constraints</text></svg></span>
-                        <img class="card" src="src/cards/crane.webp" alt="" width="400" height="500" loading="lazy">
-                    </span>
-                    <span class="project-title">LP Lab</span>
-                    <span class="caption">Solver</span>
-                </a>
-            </li>
-            <li class="project">
-                <a href="https://github.com/salonibalkondekar/text-to-cad" target="_blank" rel="noopener">
-                    <span class="stack" aria-hidden="true">
-                        <img class="card" src="src/cards/tower.webp" alt="" width="400" height="500" loading="lazy">
-                        <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="soft" d="M80 56L126 80L80 104L34 80Z"/><path d="M80 56L126 80V126L80 150L34 126V80ZM34 80L80 104L126 80M80 104V150"/><ellipse cx="80" cy="80" rx="13" ry="7"/><path class="thin" d="M30 136L76 160M30 136l-3 6M76 160l3-6"/><text x="38" y="166" class="mono" transform="rotate(27 50 160)">40 mm</text><text x="22" y="34" class="mono">"a 40 mm block, one hole"</text></svg></span>
-                        <img class="card" src="src/cards/towers.webp" alt="" width="400" height="500" loading="lazy">
-                    </span>
-                    <span class="project-title">Text-to-CAD</span>
-                    <span class="caption">CAD</span>
-                </a>
-            </li>
-            <li class="project">
-                <a href="https://github.com/salonibalkondekar/deepresearch" target="_blank" rel="noopener">
-                    <span class="stack" aria-hidden="true">
-                        <img class="card" src="src/cards/field.webp" alt="" width="400" height="500" loading="lazy">
-                        <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="bar" d="M24 38H120"/><path class="line" d="M24 60H136M24 72H128M24 84H136M24 96H96M24 116H136M24 128H118M24 140H82"/><text x="99" y="99" class="mono sup">[1]</text><text x="85" y="143" class="mono sup">[2]</text><path class="thin" d="M24 158H136"/><text x="24" y="172" class="mono">1 source.pdf</text><text x="24" y="184" class="mono">2 report.html</text></svg></span>
-                        <img class="card" src="src/cards/train.webp" alt="" width="400" height="500" loading="lazy">
-                    </span>
-                    <span class="project-title">Deep-Research</span>
-                    <span class="caption">Agent</span>
-                </a>
-            </li>
-            <li class="project">
-                <a href="https://github.com/salonibalkondekar/news-gpt" target="_blank" rel="noopener">
-                    <span class="stack" aria-hidden="true">
-                        <img class="card" src="src/cards/sun.webp" alt="" width="400" height="500" loading="lazy">
-                        <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="bar" d="M24 36H136"/><path class="thin" d="M24 46H136M24 49H136"/><path class="bar" d="M24 66H124M24 78H98"/><rect class="soft" x="24" y="92" width="52" height="40"/><path class="line" d="M84 96H136M84 106H136M84 116H130M84 126H136M24 146H76M24 156H70M24 166H76M84 146H136M84 156H128M84 166H136M84 176H110"/></svg></span>
-                        <img class="card" src="src/cards/plane.webp" alt="" width="400" height="500" loading="lazy">
-                    </span>
-                    <span class="project-title">News-GPT</span>
-                    <span class="caption">News</span>
-                </a>
-            </li>
-            <li class="project">
-                <a href="/formscan/">
-                    <span class="stack" aria-hidden="true">
-                        <img class="card" src="src/cards/poppy.webp" alt="" width="400" height="500" loading="lazy">
-                        <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="bar" d="M24 36H92"/><rect class="soft" x="102" y="30" width="34" height="42"/><path class="thin crop" d="M98 34V26H106M132 26H140V34M140 68V76H132M106 76H98V68"/><path class="line" d="M24 56H88M24 70H80M24 96H136M24 110H136M24 124H120"/><rect class="thin" x="24" y="144" width="112" height="34"/><path d="M34 168C42 150 48 172 56 160S70 154 74 164S90 150 98 162 116 158 124 156"/></svg></span>
-                        <img class="card" src="src/cards/pinwheel.webp" alt="" width="400" height="500" loading="lazy">
-                    </span>
-                    <span class="project-title">Form Scan</span>
-                    <span class="caption">Vision</span>
-                </a>
-            </li>
-            </ul>
-        </section>
+                <section>
+                    <h2>Projects</h2>
+                    <ul class="links">
+                        <li><a href="https://github.com/salonibalkondekar/lp-lab" target="_blank" rel="noopener">LP Lab</a></li>
+                        <li><a href="https://github.com/salonibalkondekar/text-to-cad" target="_blank" rel="noopener">Text-to-CAD</a></li>
+                        <li><a href="https://github.com/salonibalkondekar/deepresearch" target="_blank" rel="noopener">Deep-Research</a></li>
+                        <li><a href="https://github.com/salonibalkondekar/news-gpt" target="_blank" rel="noopener">News-GPT</a></li>
+                        <li><a href="/formscan/">Form Scan</a></li>
+                    </ul>
+                </section>
 
-        <section id="writing" aria-labelledby="writing-head">
-            <h2 id="writing-head" class="head"><a href="https://medium.com/@saloni.balkondekar" target="_blank" rel="noopener">Writing <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></h2>
-            <p class="sub">Notes from building with AI, mostly on Medium.</p>
-            <ul class="posters">
-                <li><a href="https://medium.com/@saloni.balkondekar/browser-agent-vs-sap-1080312f7a04" target="_blank" rel="noopener"><span class="poster"><img src="src/covers/agent.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">Browser Agent vs SAP</span><time datetime="2026-05">May 2026</time></a></li>
-                <li><a href="https://medium.com/@saloni.balkondekar/what-my-first-tech-internship-taught-me-about-using-ai-the-right-way-bb6a3ccdb72f" target="_blank" rel="noopener"><span class="poster"><img src="src/covers/intern.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">What my first tech internship taught me about using AI</span><time datetime="2026-03">March 2026</time></a></li>
-                <li><a href="https://medium.com/@saloni.balkondekar/i-built-this-thing-that-turns-english-into-math-and-it-actually-works-79cd4db03771" target="_blank" rel="noopener"><span class="poster"><img src="src/covers/math.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">I built this thing that turns English into math</span><time datetime="2025-10">October 2025</time></a></li>
-                <li><a href="https://medium.com/@saloni.balkondekar/building-an-ai-research-agent-that-thinks-like-a-human-researcher-db934875dc18" target="_blank" rel="noopener"><span class="poster"><img src="src/covers/research.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">Building an AI research agent that thinks like a researcher</span><time datetime="2025-08">August 2025</time></a></li>
-                <li><a href="https://medium.com/@saloni.balkondekar/from-words-to-3d-building-my-ai-powered-text-to-cad-system-01e36123c65f" target="_blank" rel="noopener"><span class="poster"><img src="src/covers/cad.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">From words to 3D: building my text-to-CAD system</span><time datetime="2025-08">August 2025</time></a></li>
-            </ul>
-        </section>
-    </main>
+                <section>
+                    <h2>Writing</h2>
+                    <ul class="rows">
+                        <li><a class="row" href="https://medium.com/@saloni.balkondekar/browser-agent-vs-sap-1080312f7a04" target="_blank" rel="noopener"><span>Browser Agent vs SAP</span><time>May 2026</time></a></li>
+                        <li><a class="row" href="https://medium.com/@saloni.balkondekar/what-my-first-tech-internship-taught-me-about-using-ai-the-right-way-bb6a3ccdb72f" target="_blank" rel="noopener"><span>What my first tech internship taught me about using AI</span><time>March 2026</time></a></li>
+                        <li><a class="row" href="https://medium.com/@saloni.balkondekar/i-built-this-thing-that-turns-english-into-math-and-it-actually-works-79cd4db03771" target="_blank" rel="noopener"><span>I built this thing that turns English into math</span><time>October 2025</time></a></li>
+                        <li><a class="row" href="https://medium.com/@saloni.balkondekar/building-an-ai-research-agent-that-thinks-like-a-human-researcher-db934875dc18" target="_blank" rel="noopener"><span>Building an AI research agent that thinks like a researcher</span><time>August 2025</time></a></li>
+                        <li><a class="row" href="https://medium.com/@saloni.balkondekar/from-words-to-3d-building-my-ai-powered-text-to-cad-system-01e36123c65f" target="_blank" rel="noopener"><span>From words to 3D: building my text-to-CAD system</span><time>August 2025</time></a></li>
+                    </ul>
+                </section>
 
-    <footer id="contact">
-        <div class="foot-left">
-            <a class="wave" href="mailto:saloni.balkondekar@gmail.com">saloni.balkondekar@gmail.com</a>
-            <span>&copy; 2026 Saloni Balkondekar</span>
+                <section>
+                    <h2>Find me</h2>
+                    <div class="buttons">
+                        <a href="https://www.linkedin.com/in/salonibalkondekar" target="_blank" rel="noopener" class="button-link">LinkedIn</a>
+                        <a href="https://github.com/salonibalkondekar" target="_blank" rel="noopener" class="button-link">GitHub</a>
+                        <a href="https://medium.com/@saloni.balkondekar" target="_blank" rel="noopener" class="button-link">Medium</a>
+                        <a href="mailto:saloni.balkondekar@gmail.com" class="button-link">saloni.balkondekar@gmail.com</a>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="right-section">
+                <div class="scene" id="scene" aria-hidden="true"></div>
+                <div class="scene-bar">
+                    <button type="button" class="view-pill view-pill--classic" id="to-minimal" aria-label="Unfold painting into minimal view" title="Unfold painting into minimal view (or click a flower or pinwheel)">
+                        <svg class="vp-fan" viewBox="0 0 18 16" aria-hidden="true">
+                            <rect class="vp-card-l" x="5" y="2.5" width="8" height="10.5" rx="1.5"/>
+                            <rect class="vp-card-r" x="5" y="2.5" width="8" height="10.5" rx="1.5"/>
+                            <rect class="vp-card-c" x="5" y="2.5" width="8" height="10.5" rx="1.5"/>
+                        </svg>
+                        <span>Minimal</span>
+                    </button>
+                    <div class="scene-tools" id="scene-tools"></div>
+                </div>
+            </aside>
         </div>
-        <svg class="signature" viewBox="-4 23.6 234.9 83.5" role="img" aria-label="Saloni"><path pathLength="1" d="M32.5 90.1L32.5 90.1Q30.1 86.9 26.3 81.2L26.3 81.2Q0 78.6 0 70.2L0 70.2Q0 68.3 2.0 67.1Q3.9 65.9 7.9 65.9L7.9 65.9Q17.9 65.9 27.8 78.6L27.8 78.6Q37.8 79.6 50.5 79.6L50.5 79.6L51.6 79.6Q64.4 71.9 75.4 64.1L75.4 64.1Q79.9 55.9 83.2 50.5Q86.5 45.2 91.2 39.4L91.2 39.4Q100.5 27.6 110.8 27.6L110.8 27.6Q113.5 27.6 113.5 30L113.5 30Q113.5 35.8 103.9 45.2Q94.3 54.6 78.4 65.4L78.4 65.4Q73.6 74.6 71.2 78.8L71.2 78.8Q85.2 77.7 91.4 75.4L91.4 75.4L91.7 75.4Q92.1 75.4 92.1 76.0Q92.1 76.5 91.4 77.5L91.4 77.5Q83.9 79.8 69.8 81.1L69.8 81.1Q64.4 90.4 59.4 95.5Q54.3 100.7 49.2 100.7L49.2 100.7Q41 100.7 33.7 91.6L33.7 91.6Q19.4 98.8 8.4 102.6L8.4 102.6Q6.9 103.1 5.0 103.1Q3 103.1 3 101.6L3 101.6Q3 100.8 3.8 100.2Q4.6 99.5 5.9 99.5L5.9 99.5Q13.9 99.5 32.5 90.1ZM51.6 82.1L51.6 82.1Q44 86.4 36.6 90.2L36.6 90.2Q43.3 98.5 48.8 98.5L48.8 98.5Q52.9 98.5 57.0 94.1Q61 89.7 65.9 81.4L65.9 81.4Q59.8 81.9 51.6 82.1ZM108 30L108 30Q101.1 30 94.1 39.2L94.1 39.2Q88.3 47 81.4 59.8L81.4 59.8Q94 50.5 101.6 42.8Q109.2 35.2 109.2 31L109.2 31Q109.2 30 108 30ZM4.8 69.8L4.8 69.8Q4.8 75.5 24.1 78.1L24.1 78.1Q16.3 67.7 8.4 67.7L8.4 67.7Q4.8 67.7 4.8 69.8ZM35.4 88.7L35.4 88.7Q41.6 85.4 47.3 82.1L47.3 82.1L46.9 82.1Q38.2 82.1 30.1 81.5L30.1 81.5Q33.9 86.8 35.4 88.7ZM72.7 69.2L72.7 69.2Q67.3 72.8 55.9 79.6L55.9 79.6Q63.6 79.4 67.2 79.1L67.2 79.1Q69.1 75.8 72.7 69.2ZM100.6 88L100.6 88Q100.0 88 100.0 87.5Q100.0 87.1 100.7 86.5L100.7 86.5Q104.0 83.8 104.0 81.6L104.0 81.6Q104.0 80.2 101.5 80L101.5 80Q97.0 80.1 90.8 86.5Q84.5 92.9 84.5 96.1L84.5 96.1Q84.5 97.2 85.8 97.2Q87.0 97.2 89.1 95.5L89.1 95.5Q91.0 94.3 96.2 89.5L96.2 89.5Q97.4 88.3 98.5 88.3L98.5 88.3Q99.9 88.3 99.9 89.6L99.9 89.6Q99.9 90.1 99.6 90.4Q99.3 90.7 98.5 91.7Q97.7 92.6 97.1 93.4L97.1 93.4Q95.3 96 95.3 96.8L95.3 96.8Q95.3 98.8 96.9 98.8L96.9 98.8Q99.0 98.8 104.8 95.0Q110.6 91.1 115.4 87.2L115.4 87.2L120.2 83.4Q120.9 82.9 121.5 82.9Q122.1 82.9 122.1 83.6L122.1 83.6L122.1 83.8Q114.4 90.3 105.9 96Q97.3 101.7 94.6 101.7L94.6 101.7Q91.4 101.7 91.4 98.3L91.4 98.3Q91.4 97.5 91.7 96.8Q92.0 96.1 92.0 95.8Q92.0 95.5 91.8 95.4L91.8 95.4Q91.5 95.4 88.0 98.1Q84.4 100.8 81.8 100.8Q79.1 100.8 79.1 98Q79.1 95.2 82.9 90.5Q86.6 85.7 92.9 81.8Q99.2 77.9 105.2 77.9L105.2 77.9Q106.6 77.9 107.6 78.6Q108.5 79.3 108.5 80.8Q108.5 82.2 105.6 85.1Q102.7 88 100.6 88ZM141.9 85.5L144.4 83.4Q145.1 82.9 145.7 82.9Q146.3 82.9 146.3 83.6L146.3 83.6L146.3 83.8Q135.9 92.4 130.5 95.8L130.5 95.8Q123.5 101.1 118.7 101.1L118.7 101.1Q114.5 101.1 114.5 96.1L114.5 96.1Q114.5 89.4 123.2 76.3Q131.8 63.1 142.6 52.6Q153.4 42.1 158.9 42.1L158.9 42.1Q161.4 42.1 161.4 44.3L161.4 44.3Q161.4 49.8 148.3 62.4Q135.1 75.1 122.4 84L122.4 84Q118.7 91.1 118.7 94.8Q118.7 98.5 121.3 98.5Q123.9 98.5 128.1 95.5L128.1 95.5Q135.2 91.3 141.9 85.5L141.9 85.5ZM156.4 45.3L156.4 45.3Q152.2 45.3 141.5 57.4Q130.8 69.5 123.8 81.6L123.8 81.6Q135.3 73.4 146.3 61.5Q157.3 49.7 157.3 46.2L157.3 46.2Q157.3 45.3 156.4 45.3ZM152.2 91.4L152.2 91.4Q157.8 91.4 165.6 85.1L165.6 85.1L167.3 85.6Q157.5 93.8 150.4 93.8L150.4 93.8Q149.6 93.8 149.2 93.7L149.2 93.7Q146.5 97 143.3 99.0Q140.1 101.1 137.7 101.1L137.7 101.1Q133.9 101.1 133.9 96.8Q133.9 92.6 141 85.5L141 85.5Q139.8 82.6 139.8 79.4Q139.8 76.2 142.1 74.2Q144.4 72.2 147.5 72.2Q150.5 72.2 152.6 74.2Q154.7 76.2 154.7 79.9L154.7 79.9Q154.7 85.6 151 91.3L151 91.3Q151.4 91.4 152.2 91.4ZM149 90.4L149 90.4Q152.1 85.2 152.1 81.5Q152.1 77.9 150.3 76.2Q148.5 74.4 146.8 74.4L146.8 74.4Q143.3 74.4 143.3 78Q143.3 81.6 144.9 85.2Q146.5 88.7 149 90.4ZM138 96.3L138 96.3Q138 98.3 140.6 98.3Q143.2 98.3 147.2 93L147.2 93Q144.5 91.6 142.4 88.1L142.4 88.1Q138 92.9 138 96.3ZM208.2 83.4L208.2 83.7Q187.1 101.3 182.1 101.3L182.1 101.3Q179.2 101.3 179.2 98.9Q179.2 96.5 181.4 93.2Q183.5 89.9 185.7 87.3Q187.8 84.8 187.8 84.3Q187.8 83.8 187.5 83.8L187.5 83.8Q178.2 90 176.5 91.4Q174.7 92.8 170.8 96Q166.8 99.2 165.6 100Q164.4 100.8 163 100.8L163 100.8Q161.6 100.8 161.6 99.6L161.6 99.6Q161.6 98.2 167.2 90.8L167.2 90.8Q172.6 83.4 172.6 82.5L172.6 82.5Q172.6 82.3 172.3 82.3Q171.9 82.3 163.6 88.4L163.6 88.4L163.2 86.9Q170.3 81.2 172.8 79.6Q175.3 78 176.9 78Q178.4 78 178.4 79.5L178.4 79.5Q178.4 80.5 172.8 87.7Q167.1 94.8 167.1 95.3Q167.1 95.9 167.5 95.9Q167.8 95.9 178.9 87.8Q189.9 79.8 192.3 79.8L192.3 79.8Q193 79.8 193.7 80.3Q194.3 80.9 194.3 81.4L194.3 81.4Q194.3 82.6 189 89.3Q183.7 96.1 183.7 97Q183.7 97.9 185.0 97.9Q186.2 97.9 190.3 95.2L190.3 95.2Q197.8 90.3 204.1 85.1L204.1 85.1L206.3 83.3Q207 82.8 207.6 82.8Q208.2 82.8 208.2 83.4L208.2 83.4ZM216.9 69.8Q217.9 69.8 218.4 70.4Q219 71 219 72.1Q219 73.2 217.5 74.9Q216 76.6 214.9 76.6Q213.8 76.6 213.3 76.0Q212.8 75.3 212.8 74.5Q212.8 73.6 214.4 71.7Q216 69.8 216.9 69.8ZM223 85.1L225.2 83.3Q226 82.8 226.4 82.8Q226.9 82.8 226.9 83.4L226.9 83.4L226.9 83.7Q227.3 83.7 221.6 88.1Q215.8 92.5 209.3 96.9Q202.7 101.3 201 101.3L201 101.3Q198.1 101.3 198.1 98.9L198.1 98.9Q198.1 96 203.1 88.0Q208.1 79.9 210.4 79.9L210.4 79.9Q212.1 79.9 212.1 81.2Q212.1 82.5 207.5 88.3Q202.9 94.1 202.9 96.6L202.9 96.6Q202.9 98 203.9 98Q205 98 209.2 95.2L209.2 95.2Q216.7 90.2 223 85.1L223 85.1Z"/></svg>
-        <p class="foot-links">
+
+        <footer class="span" aria-hidden="true">
+            <div class="span-strip"><canvas></canvas><p class="span-note"><span class="span-read">lead time 3.4 days</span><span class="span-hint"></span></p></div>
+        </footer>
+    </div>
+
+    <div id="view-minimal">
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="top">
+            <a class="wordmark" href="?view=minimal" aria-label="Saloni Balkondekar, home">Saloni Balkondekar</a>
+            <nav aria-label="Sections">
+                <a href="#projects" style="--ac: var(--blue)"><span class="n">Projects</span><span class="h" aria-hidden="true">projects</span></a>
+                <a href="#writing" style="--ac: var(--magenta)"><span class="n">Writing</span><span class="h" aria-hidden="true">writing</span></a>
+                <a href="#contact" style="--ac: var(--green)"><span class="n">Contact</span><span class="h" aria-hidden="true">contact</span></a>
+            </nav>
+        </header>
+
+        <main id="main">
+            <section class="intro">
+                <h1 class="sr-only">Saloni Balkondekar, AI x Supply Chain</h1>
+                <div class="bio">
+                    <p class="opening"><span class="dropcap"><span class="sr-only">S</span><svg viewBox="6 4 52 58" aria-hidden="true"><path class="dc-wash" d="M44 19.5C41 11.5 19.5 12 19.5 23.5C19.5 34 44.5 30 44.5 41C44.5 52 23 52.5 20 44.5"/><path class="dc-route" d="M44 19.5C41 11.5 19.5 12 19.5 23.5C19.5 34 44.5 30 44.5 41C44.5 52 23 52.5 20 44.5"/><path class="dc-leaf" d="M51 9q-6 1-6.5 7q6-.8 6.5-7z"/><path class="dc-leaf dark" d="M53.5 17q-5-1.5-7.5 2.5q4.6 1.8 7.5-2.5z"/><path class="dc-stem" d="M47.5 14.5l-2.5 3"/><g class="dc-bloom" role="button" tabindex="0" aria-label="Reassemble the painting view"><title>Click to rebuild the painting</title><circle cx="11" cy="51" r="2.6"/><circle cx="14.6" cy="53.8" r="2.6"/><circle cx="13.4" cy="58" r="2.6"/><circle cx="8.8" cy="58" r="2.6"/><circle cx="7.6" cy="53.8" r="2.6"/><circle class="eye" cx="11" cy="55" r="1.8"/></g><circle class="dc-node a" cx="44" cy="19.5" r="5.3"/><circle class="dc-node b" cx="20" cy="44.5" r="5.3"/><circle class="dc-parcel" cx="44" cy="19.5" r="3.2"/></svg></span><span class="accent">upply chain planning on SAP&nbsp;IBP</span> is where I work. I&rsquo;m a mechanical engineer, and I build <mark>AI agents and optimisation tools</mark> for planners.</p>
+                    <p>I came to this through building: a tool that turns text into CAD models, a solver that takes optimisation problems in plain English, and internships at two AI startups.</p>
+                    <p>I write about where these tools help and where they break. Latest: <a class="wave" href="https://medium.com/@saloni.balkondekar/browser-agent-vs-sap-1080312f7a04" target="_blank" rel="noopener">Browser Agent vs SAP</a>.</p>
+                </div>
+                <div class="side">
+                    <p class="kicker">AI x Supply Chain</p>
+                    <ul class="tools" aria-label="What I work with">
+                        <li style="--ac: var(--blue)">SAP IBP</li>
+                        <li style="--ac: var(--green)">Linear programming</li>
+                        <li style="--ac: var(--magenta)">LLM agents</li>
+                        <li style="--ac: var(--orange)">CAD</li>
+                        <li style="--ac: var(--blue)">Computer vision</li>
+                    </ul>
+                    <p class="studied">Mechanical engineering, SGGSIE&amp;T Nanded</p>
+                    <p class="links">
+                        <a href="https://www.linkedin.com/in/salonibalkondekar" target="_blank" rel="noopener">LinkedIn <span class="ne" aria-hidden="true">&nearr;</span></a>
+                        <a href="https://github.com/salonibalkondekar" target="_blank" rel="noopener">GitHub <span class="ne" aria-hidden="true">&nearr;</span></a>
+                        <a href="https://medium.com/@saloni.balkondekar" target="_blank" rel="noopener">Medium <span class="ne" aria-hidden="true">&nearr;</span></a>
+                        <a href="mailto:saloni.balkondekar@gmail.com">Email <span class="ne" aria-hidden="true">&nearr;</span></a>
+                    </p>
+                </div>
+            </section>
+
+            <section id="projects" aria-labelledby="projects-head">
+                <h2 id="projects-head" class="head"><a href="https://github.com/salonibalkondekar" target="_blank" rel="noopener">Projects <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></h2>
+                <ul class="projects">
+                    <li class="project">
+                        <a href="https://github.com/salonibalkondekar/lp-lab" target="_blank" rel="noopener">
+                            <span class="stack" aria-hidden="true">
+                                <img class="card" data-piece="536,405,280,350" src="src/cards/ship.webp" alt="" width="400" height="500" loading="lazy">
+                                <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><text x="22" y="40" class="mono">max 3x + 2y</text><path class="soft" d="M30 160V112L66 82L112 112L128 160Z"/><path d="M30 46V160H140M30 112L94 58M42 160L124 92M66 82L142 132"/><circle cx="112" cy="112" r="4" class="dot"/><text x="22" y="182" class="mono">s.t. 4 constraints</text></svg></span>
+                                <img class="card" data-piece="272,410,280,350" src="src/cards/crane.webp" alt="" width="400" height="500" loading="lazy">
+                            </span>
+                            <span class="project-title">LP Lab</span>
+                            <span class="caption">Solver</span>
+                        </a>
+                    </li>
+                    <li class="project">
+                        <a href="https://github.com/salonibalkondekar/text-to-cad" target="_blank" rel="noopener">
+                            <span class="stack" aria-hidden="true">
+                                <img class="card" data-piece="516,825,280,350" src="src/cards/tower.webp" alt="" width="400" height="500" loading="lazy">
+                                <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="soft" d="M80 56L126 80L80 104L34 80Z"/><path d="M80 56L126 80V126L80 150L34 126V80ZM34 80L80 104L126 80M80 104V150"/><ellipse cx="80" cy="80" rx="13" ry="7"/><path class="thin" d="M30 136L76 160M30 136l-3 6M76 160l3-6"/><text x="38" y="166" class="mono" transform="rotate(27 50 160)">40 mm</text><text x="22" y="34" class="mono">"a 40 mm block, one hole"</text></svg></span>
+                                <img class="card" data-piece="12,405,280,350" src="src/cards/towers.webp" alt="" width="400" height="500" loading="lazy">
+                            </span>
+                            <span class="project-title">Text-to-CAD</span>
+                            <span class="caption">CAD</span>
+                        </a>
+                    </li>
+                    <li class="project">
+                        <a href="https://github.com/salonibalkondekar/deepresearch" target="_blank" rel="noopener">
+                            <span class="stack" aria-hidden="true">
+                                <img class="card" data-piece="480,1138,280,350" src="src/cards/field.webp" alt="" width="400" height="500" loading="lazy">
+                                <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="bar" d="M24 38H120"/><path class="line" d="M24 60H136M24 72H128M24 84H136M24 96H96M24 116H136M24 128H118M24 140H82"/><text x="99" y="99" class="mono sup">[1]</text><text x="85" y="143" class="mono sup">[2]</text><path class="thin" d="M24 158H136"/><text x="24" y="172" class="mono">1 source.pdf</text><text x="24" y="184" class="mono">2 report.html</text></svg></span>
+                                <img class="card" data-piece="136,985,340,425" src="src/cards/train.webp" alt="" width="400" height="500" loading="lazy">
+                            </span>
+                            <span class="project-title">Deep-Research</span>
+                            <span class="caption">Agent</span>
+                        </a>
+                    </li>
+                    <li class="project">
+                        <a href="https://github.com/salonibalkondekar/news-gpt" target="_blank" rel="noopener">
+                            <span class="stack" aria-hidden="true">
+                                <img class="card" data-piece="130,35,260,325" src="src/cards/sun.webp" alt="" width="400" height="500" loading="lazy">
+                                <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="bar" d="M24 36H136"/><path class="thin" d="M24 46H136M24 49H136"/><path class="bar" d="M24 66H124M24 78H98"/><rect class="soft" x="24" y="92" width="52" height="40"/><path class="line" d="M84 96H136M84 106H136M84 116H130M84 126H136M24 146H76M24 156H70M24 166H76M84 146H136M84 156H128M84 166H136M84 176H110"/></svg></span>
+                                <img class="card" data-piece="470,125,260,325" src="src/cards/plane.webp" alt="" width="400" height="500" loading="lazy">
+                            </span>
+                            <span class="project-title">News-GPT</span>
+                            <span class="caption">News</span>
+                        </a>
+                    </li>
+                    <li class="project">
+                        <a href="/formscan/">
+                            <span class="stack" aria-hidden="true">
+                                <img class="card" data-piece="12,1198,232,290" src="src/cards/poppy.webp" alt="" width="400" height="500" loading="lazy">
+                                <span class="card cover"><svg viewBox="0 0 160 200" aria-hidden="true"><path class="bar" d="M24 36H92"/><rect class="soft" x="102" y="30" width="34" height="42"/><path class="thin crop" d="M98 34V26H106M132 26H140V34M140 68V76H132M106 76H98V68"/><path class="line" d="M24 56H88M24 70H80M24 96H136M24 110H136M24 124H120"/><rect class="thin" x="24" y="144" width="112" height="34"/><path d="M34 168C42 150 48 172 56 160S70 154 74 164S90 150 98 162 116 158 124 156"/></svg></span>
+                                <img class="card" data-piece="70,1118,280,350" src="src/cards/pinwheel.webp" alt="" width="400" height="500" loading="lazy">
+                            </span>
+                            <span class="project-title">Form Scan</span>
+                            <span class="caption">Vision</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="writing" aria-labelledby="writing-head">
+                <h2 id="writing-head" class="head"><a href="https://medium.com/@saloni.balkondekar" target="_blank" rel="noopener">Writing <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></h2>
+                <p class="sub">Notes from building with AI, mostly on Medium.</p>
+                <ul class="posters">
+                    <li><a href="https://medium.com/@saloni.balkondekar/browser-agent-vs-sap-1080312f7a04" target="_blank" rel="noopener"><span class="poster"><img data-piece="272,435,290,290" src="src/covers/agent.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">Browser Agent vs SAP</span><time datetime="2026-05">May 2026</time></a></li>
+                    <li><a href="https://medium.com/@saloni.balkondekar/what-my-first-tech-internship-taught-me-about-using-ai-the-right-way-bb6a3ccdb72f" target="_blank" rel="noopener"><span class="poster"><img data-piece="504,800,300,300" src="src/covers/intern.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">What my first tech internship taught me about using AI</span><time datetime="2026-03">March 2026</time></a></li>
+                    <li><a href="https://medium.com/@saloni.balkondekar/i-built-this-thing-that-turns-english-into-math-and-it-actually-works-79cd4db03771" target="_blank" rel="noopener"><span class="poster"><img data-piece="24,785,300,300" src="src/covers/math.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">I built this thing that turns English into math</span><time datetime="2025-10">October 2025</time></a></li>
+                    <li><a href="https://medium.com/@saloni.balkondekar/building-an-ai-research-agent-that-thinks-like-a-human-researcher-db934875dc18" target="_blank" rel="noopener"><span class="poster"><img data-piece="132,995,340,340" src="src/covers/research.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">Building an AI research agent that thinks like a researcher</span><time datetime="2025-08">August 2025</time></a></li>
+                    <li><a href="https://medium.com/@saloni.balkondekar/from-words-to-3d-building-my-ai-powered-text-to-cad-system-01e36123c65f" target="_blank" rel="noopener"><span class="poster"><img data-piece="360,1170,310,310" src="src/covers/cad.webp" alt="" width="560" height="560" loading="lazy"></span><span class="poster-title">From words to 3D: building my text-to-CAD system</span><time datetime="2025-08">August 2025</time></a></li>
+                </ul>
+            </section>
+        </main>
+
+        <footer id="contact">
+            <div class="foot-left">
+                <a class="wave" href="mailto:saloni.balkondekar@gmail.com">saloni.balkondekar@gmail.com</a>
+                <span>&copy; 2026 Saloni Balkondekar</span>
+            </div>
+            <svg class="signature" viewBox="-4 23.6 234.9 83.5" role="img" aria-label="Saloni"><path pathLength="1" d="M32.5 90.1L32.5 90.1Q30.1 86.9 26.3 81.2L26.3 81.2Q0 78.6 0 70.2L0 70.2Q0 68.3 2.0 67.1Q3.9 65.9 7.9 65.9L7.9 65.9Q17.9 65.9 27.8 78.6L27.8 78.6Q37.8 79.6 50.5 79.6L50.5 79.6L51.6 79.6Q64.4 71.9 75.4 64.1L75.4 64.1Q79.9 55.9 83.2 50.5Q86.5 45.2 91.2 39.4L91.2 39.4Q100.5 27.6 110.8 27.6L110.8 27.6Q113.5 27.6 113.5 30L113.5 30Q113.5 35.8 103.9 45.2Q94.3 54.6 78.4 65.4L78.4 65.4Q73.6 74.6 71.2 78.8L71.2 78.8Q85.2 77.7 91.4 75.4L91.4 75.4L91.7 75.4Q92.1 75.4 92.1 76.0Q92.1 76.5 91.4 77.5L91.4 77.5Q83.9 79.8 69.8 81.1L69.8 81.1Q64.4 90.4 59.4 95.5Q54.3 100.7 49.2 100.7L49.2 100.7Q41 100.7 33.7 91.6L33.7 91.6Q19.4 98.8 8.4 102.6L8.4 102.6Q6.9 103.1 5.0 103.1Q3 103.1 3 101.6L3 101.6Q3 100.8 3.8 100.2Q4.6 99.5 5.9 99.5L5.9 99.5Q13.9 99.5 32.5 90.1ZM51.6 82.1L51.6 82.1Q44 86.4 36.6 90.2L36.6 90.2Q43.3 98.5 48.8 98.5L48.8 98.5Q52.9 98.5 57.0 94.1Q61 89.7 65.9 81.4L65.9 81.4Q59.8 81.9 51.6 82.1ZM108 30L108 30Q101.1 30 94.1 39.2L94.1 39.2Q88.3 47 81.4 59.8L81.4 59.8Q94 50.5 101.6 42.8Q109.2 35.2 109.2 31L109.2 31Q109.2 30 108 30ZM4.8 69.8L4.8 69.8Q4.8 75.5 24.1 78.1L24.1 78.1Q16.3 67.7 8.4 67.7L8.4 67.7Q4.8 67.7 4.8 69.8ZM35.4 88.7L35.4 88.7Q41.6 85.4 47.3 82.1L47.3 82.1L46.9 82.1Q38.2 82.1 30.1 81.5L30.1 81.5Q33.9 86.8 35.4 88.7ZM72.7 69.2L72.7 69.2Q67.3 72.8 55.9 79.6L55.9 79.6Q63.6 79.4 67.2 79.1L67.2 79.1Q69.1 75.8 72.7 69.2ZM100.6 88L100.6 88Q100.0 88 100.0 87.5Q100.0 87.1 100.7 86.5L100.7 86.5Q104.0 83.8 104.0 81.6L104.0 81.6Q104.0 80.2 101.5 80L101.5 80Q97.0 80.1 90.8 86.5Q84.5 92.9 84.5 96.1L84.5 96.1Q84.5 97.2 85.8 97.2Q87.0 97.2 89.1 95.5L89.1 95.5Q91.0 94.3 96.2 89.5L96.2 89.5Q97.4 88.3 98.5 88.3L98.5 88.3Q99.9 88.3 99.9 89.6L99.9 89.6Q99.9 90.1 99.6 90.4Q99.3 90.7 98.5 91.7Q97.7 92.6 97.1 93.4L97.1 93.4Q95.3 96 95.3 96.8L95.3 96.8Q95.3 98.8 96.9 98.8L96.9 98.8Q99.0 98.8 104.8 95.0Q110.6 91.1 115.4 87.2L115.4 87.2L120.2 83.4Q120.9 82.9 121.5 82.9Q122.1 82.9 122.1 83.6L122.1 83.6L122.1 83.8Q114.4 90.3 105.9 96Q97.3 101.7 94.6 101.7L94.6 101.7Q91.4 101.7 91.4 98.3L91.4 98.3Q91.4 97.5 91.7 96.8Q92.0 96.1 92.0 95.8Q92.0 95.5 91.8 95.4L91.8 95.4Q91.5 95.4 88.0 98.1Q84.4 100.8 81.8 100.8Q79.1 100.8 79.1 98Q79.1 95.2 82.9 90.5Q86.6 85.7 92.9 81.8Q99.2 77.9 105.2 77.9L105.2 77.9Q106.6 77.9 107.6 78.6Q108.5 79.3 108.5 80.8Q108.5 82.2 105.6 85.1Q102.7 88 100.6 88ZM141.9 85.5L144.4 83.4Q145.1 82.9 145.7 82.9Q146.3 82.9 146.3 83.6L146.3 83.6L146.3 83.8Q135.9 92.4 130.5 95.8L130.5 95.8Q123.5 101.1 118.7 101.1L118.7 101.1Q114.5 101.1 114.5 96.1L114.5 96.1Q114.5 89.4 123.2 76.3Q131.8 63.1 142.6 52.6Q153.4 42.1 158.9 42.1L158.9 42.1Q161.4 42.1 161.4 44.3L161.4 44.3Q161.4 49.8 148.3 62.4Q135.1 75.1 122.4 84L122.4 84Q118.7 91.1 118.7 94.8Q118.7 98.5 121.3 98.5Q123.9 98.5 128.1 95.5L128.1 95.5Q135.2 91.3 141.9 85.5L141.9 85.5ZM156.4 45.3L156.4 45.3Q152.2 45.3 141.5 57.4Q130.8 69.5 123.8 81.6L123.8 81.6Q135.3 73.4 146.3 61.5Q157.3 49.7 157.3 46.2L157.3 46.2Q157.3 45.3 156.4 45.3ZM152.2 91.4L152.2 91.4Q157.8 91.4 165.6 85.1L165.6 85.1L167.3 85.6Q157.5 93.8 150.4 93.8L150.4 93.8Q149.6 93.8 149.2 93.7L149.2 93.7Q146.5 97 143.3 99.0Q140.1 101.1 137.7 101.1L137.7 101.1Q133.9 101.1 133.9 96.8Q133.9 92.6 141 85.5L141 85.5Q139.8 82.6 139.8 79.4Q139.8 76.2 142.1 74.2Q144.4 72.2 147.5 72.2Q150.5 72.2 152.6 74.2Q154.7 76.2 154.7 79.9L154.7 79.9Q154.7 85.6 151 91.3L151 91.3Q151.4 91.4 152.2 91.4ZM149 90.4L149 90.4Q152.1 85.2 152.1 81.5Q152.1 77.9 150.3 76.2Q148.5 74.4 146.8 74.4L146.8 74.4Q143.3 74.4 143.3 78Q143.3 81.6 144.9 85.2Q146.5 88.7 149 90.4ZM138 96.3L138 96.3Q138 98.3 140.6 98.3Q143.2 98.3 147.2 93L147.2 93Q144.5 91.6 142.4 88.1L142.4 88.1Q138 92.9 138 96.3ZM208.2 83.4L208.2 83.7Q187.1 101.3 182.1 101.3L182.1 101.3Q179.2 101.3 179.2 98.9Q179.2 96.5 181.4 93.2Q183.5 89.9 185.7 87.3Q187.8 84.8 187.8 84.3Q187.8 83.8 187.5 83.8L187.5 83.8Q178.2 90 176.5 91.4Q174.7 92.8 170.8 96Q166.8 99.2 165.6 100Q164.4 100.8 163 100.8L163 100.8Q161.6 100.8 161.6 99.6L161.6 99.6Q161.6 98.2 167.2 90.8L167.2 90.8Q172.6 83.4 172.6 82.5L172.6 82.5Q172.6 82.3 172.3 82.3Q171.9 82.3 163.6 88.4L163.6 88.4L163.2 86.9Q170.3 81.2 172.8 79.6Q175.3 78 176.9 78Q178.4 78 178.4 79.5L178.4 79.5Q178.4 80.5 172.8 87.7Q167.1 94.8 167.1 95.3Q167.1 95.9 167.5 95.9Q167.8 95.9 178.9 87.8Q189.9 79.8 192.3 79.8L192.3 79.8Q193 79.8 193.7 80.3Q194.3 80.9 194.3 81.4L194.3 81.4Q194.3 82.6 189 89.3Q183.7 96.1 183.7 97Q183.7 97.9 185.0 97.9Q186.2 97.9 190.3 95.2L190.3 95.2Q197.8 90.3 204.1 85.1L204.1 85.1L206.3 83.3Q207 82.8 207.6 82.8Q208.2 82.8 208.2 83.4L208.2 83.4ZM216.9 69.8Q217.9 69.8 218.4 70.4Q219 71 219 72.1Q219 73.2 217.5 74.9Q216 76.6 214.9 76.6Q213.8 76.6 213.3 76.0Q212.8 75.3 212.8 74.5Q212.8 73.6 214.4 71.7Q216 69.8 216.9 69.8ZM223 85.1L225.2 83.3Q226 82.8 226.4 82.8Q226.9 82.8 226.9 83.4L226.9 83.4L226.9 83.7Q227.3 83.7 221.6 88.1Q215.8 92.5 209.3 96.9Q202.7 101.3 201 101.3L201 101.3Q198.1 101.3 198.1 98.9L198.1 98.9Q198.1 96 203.1 88.0Q208.1 79.9 210.4 79.9L210.4 79.9Q212.1 79.9 212.1 81.2Q212.1 82.5 207.5 88.3Q202.9 94.1 202.9 96.6L202.9 96.6Q202.9 98 203.9 98Q205 98 209.2 95.2L209.2 95.2Q216.7 90.2 223 85.1L223 85.1Z"/></svg>
+            <p class="foot-links">
                 <a href="https://www.linkedin.com/in/salonibalkondekar" target="_blank" rel="noopener">LinkedIn <span class="ne" aria-hidden="true">&nearr;</span></a>
                 <a href="https://github.com/salonibalkondekar" target="_blank" rel="noopener">GitHub <span class="ne" aria-hidden="true">&nearr;</span></a>
                 <a href="https://medium.com/@saloni.balkondekar" target="_blank" rel="noopener">Medium <span class="ne" aria-hidden="true">&nearr;</span></a>
-        </p>
-    </footer>
+            </p>
+        </footer>
 
-    <script src="src/script.js?v=4"></script>
-    <script src="view.js?v=1" data-view="minimal"></script>
+        <button type="button" class="view-pill view-pill--minimal" id="to-classic" aria-label="Rebuild the painting view" title="Reassemble pieces back into the painting">
+            <svg class="vp-sun" viewBox="0 0 18 18" aria-hidden="true">
+                <g fill="none" stroke="#e0521b" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M9 0.6v2" transform="rotate(0 9 9)"/>
+                    <path d="M9 0.6v2" transform="rotate(45 9 9)"/>
+                    <path d="M9 0.6v2" transform="rotate(90 9 9)"/>
+                    <path d="M9 0.6v2" transform="rotate(135 9 9)"/>
+                    <path d="M9 0.6v2" transform="rotate(180 9 9)"/>
+                    <path d="M9 0.6v2" transform="rotate(225 9 9)"/>
+                    <path d="M9 0.6v2" transform="rotate(270 9 9)"/>
+                    <path d="M9 0.6v2" transform="rotate(315 9 9)"/>
+                </g>
+                <circle cx="9" cy="9" r="5.4" fill="#f6ba2c"/>
+                <circle cx="7.4" cy="7.6" r="1.6" fill="#fcebb8"/>
+            </svg>
+            <span>Painting</span>
+        </button>
+    </div>
+
+    <script src="src/glow.js?v=1"></script>
+    <script src="src/scene.js?v=4"></script>
+    <script src="src/play.js?v=4"></script>
+    <script src="src/tools.js?v=6"></script>
+    <!-- footer: the route by default; ?footer=bridge brings back the train bridge, ?footer=none drops the strip -->
+    <script>
+        (function (f) {
+            if (f === 'none') {
+                var span = document.querySelector('#view-classic .span');
+                if (span) span.remove();
+                var container = document.querySelector('#view-classic .container');
+                if (container) container.style.paddingBottom = 'clamp(72px, 9vw, 144px)';
+            } else {
+                var s = document.createElement('script');
+                s.src = 'src/' + (f === 'bridge' ? 'bridge.js?v=5' : 'route.js?v=2');
+                document.body.appendChild(s);
+            }
+        })(new URLSearchParams(location.search).get('footer'));
+    </script>
+    <script src="src/measure.js?v=2"></script>
+    <script src="src/minimal.js?v=5"></script>
+    <script src="src/view.js?v=1"></script>
 </body>
 </html>

@@ -4,8 +4,9 @@
 // with the ruler button. Mouse only.
 (function () {
     if (!matchMedia('(pointer: fine)').matches) return;
-    const SEL = 'h1, h2, h3, p, a, button, img, .scene';
+    const SEL = '#view-classic h1, #view-classic h2, #view-classic h3, #view-classic p, #view-classic a, #view-classic button, #view-classic img, #scene';
     const ACC = 'rgba(96, 165, 250, ', MONO = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const isClassic = () => document.documentElement.dataset.view === 'classic';
     const cv = document.createElement('canvas'), g = cv.getContext('2d');
     cv.className = 'measure';
     cv.setAttribute('aria-hidden', 'true');
@@ -23,8 +24,9 @@
         btn.setAttribute('aria-pressed', on);
         paint();
     });
-    const sound = document.querySelector('.sound-toggle');
-    sound ? sound.before(btn) : document.body.append(btn);
+    const tools = document.getElementById('scene-tools');
+    const sound = tools ? tools.querySelector('.sound-toggle') : document.querySelector('.sound-toggle');
+    sound ? sound.before(btn) : (tools || document.body).append(btn);
     document.body.append(cv);
 
     function fit() {
@@ -57,7 +59,7 @@
     function draw() {
         queued = false;
         g.clearRect(0, 0, W, H);
-        if (!(on || alt)) return;
+        if (!isClassic() || !(on || alt)) return;
         g.lineWidth = 1;
         g.textBaseline = 'middle';
         const r = el && el.isConnected ? el.getBoundingClientRect() : null;
@@ -94,21 +96,22 @@
     function look(x, y) {
         const t = document.elementFromPoint(x, y);
         const hit = t && t.closest ? t.closest(SEL) : null;
-        el = hit && !hit.closest('.measure-toggle, .sound-toggle, .span') ? hit : null;
+        el = hit && !hit.closest('.measure-toggle, .sound-toggle, .view-pill, .span') ? hit : null;
         paint();
     }
     addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
+        if (!isClassic() || e.pointerType !== 'mouse') return;
         px = e.clientX; py = e.clientY;
         if (alt !== e.altKey) alt = e.altKey;
         if (on || alt) look(px, py);
     }, { passive: true });
-    addEventListener('keydown', e => { if (e.key === 'Alt' && !alt) { alt = true; if (px >= 0) look(px, py); } });
+    addEventListener('keydown', e => { if (isClassic() && e.key === 'Alt' && !alt) { alt = true; if (px >= 0) look(px, py); } });
     addEventListener('keyup', e => { if (e.key === 'Alt') { alt = false; paint(); } });
     addEventListener('blur', () => { alt = false; paint(); });
     document.documentElement.addEventListener('mouseleave', () => { el = null; paint(); });
-    addEventListener('scroll', () => { if ((on || alt) && px >= 0) look(px, py); }, { passive: true });
+    addEventListener('scroll', () => { if (isClassic() && (on || alt) && px >= 0) look(px, py); }, { passive: true });
     addEventListener('resize', () => { fit(); paint(); });
+    addEventListener('view:change', () => { el = null; alt = false; paint(); });
     fit();
     paint();
 })();
