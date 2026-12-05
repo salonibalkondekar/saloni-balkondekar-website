@@ -40,6 +40,7 @@
             src.start(ctx.currentTime + after);
         });
     }
+    window.playSound = play;        // for the bridge strip (bridge.js)
     // start loading as the finger goes down, so the sample is ready by the click
     addEventListener('pointerdown', warm, { capture: true, passive: true });
 

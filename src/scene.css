@@ -143,9 +143,9 @@
 .span { --pad: clamp(1.25rem, 3.4vw, 3.25rem); position: relative; z-index: 1; margin-top: calc(36px - var(--pad)); }
 .span-strip {
     position: relative;
-    height: clamp(170px, 13vw, 210px);
+    height: clamp(156px, 12vw, 192px);
     cursor: pointer;
-    touch-action: manipulation;
+    touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -160,3 +160,4 @@
 .span-read { display: inline-block; min-width: 22ch; font-variant-numeric: tabular-nums; }
 .span-hint { margin-left: 2.5em; transition: opacity 0.8s ease; }
 .span-hint:empty, .span-hint.gone { opacity: 0; }
+@media (max-width: 480px) { .span-note { font-size: 10px; } .span-read { min-width: 0; } .span-hint { margin-left: 1.2em; } }
