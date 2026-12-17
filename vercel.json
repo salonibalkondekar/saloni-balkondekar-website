@@ -1,3 +1,8 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/sarva/", "destination": "https://sarva-one.vercel.app/sarva/" },
+    { "source": "/sarva/:path*/", "destination": "https://sarva-one.vercel.app/sarva/:path*/" },
+    { "source": "/sarva/:path*", "destination": "https://sarva-one.vercel.app/sarva/:path*" }
+  ]
 }
